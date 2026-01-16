@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+  </head>
+  
+  <body style="background-color: #F1F5FF;">
+    <!-- Start your project here-->
+      <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg" style="background-color: #92D1C3; ">
+        <!-- Container wrapper -->
+        <div class="container" style="background-color: #92D1C3; display:flex; flex-direction:column; align-items:center;text-align: center; ">
+          <a class="navbar-brand mt-2 mt-lg-0" href="index.html">
+            <div class="row" style="margin-right: 60px; margin-left: -80px;">
+            <i class="fas fa-angle-left fa-xs" style="color: white;"></i>
+          </div>
+            <span class="navbar-brand mb-0 h1" style="color: white; font-family: Segoe UI, Arial, sans-serif; font-weight: 500; font-size: 16px;margin-left: 30px;">Notifications</span>
+          </a>
+          </div>
+      </nav>
+      <div class="container-fluid" style="position: relative; background-color: #F1F5FF;">
+        <br>
+        <div id="pet-card-list" class="row scroll"> 
+          <div class="loader" id="loadsymp" style="text-align: center;"></div> 
+        </div>
+        </div>        
+            
+<style>
+
+
+.scroll {
+      max-height:690px;
+      overflow-y: auto;
+    }
+.scrollable-container {
+  height: 730px;
+  overflow-y: auto;
+}
+.sizebtn{
+    background-color: #92D1C3;
+    height: 80px;
+    width: 80px;
+    }
+  .navbars {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #92D1C3;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  
+}
+.navbars a {
+  margin-right: 17px;
+  display: inline-block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  
+}
+
+.navbars a:hover {
+  background: #f1f1f1;
+  color: black;
+}
+
+.navbars a.active {
+  background-color: #04AA6D;
+  color: white;
+
+  
+}
+
+.overlay {
+    position: relative;
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;  
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+  
+  .loader {
+      position: relative;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      top: 50%; 
+      left: 41%;
+      margin-top: 135px;
+      margin-bottom: 135px; 
+      animation: rotate 1s linear infinite
+    }
+    .loader::before {
+      content: "";
+      box-sizing: border-box;
+      position: absolute;
+      inset: 0px;
+      border-radius: 50%;
+      border: 5px solid #04AA6D;;
+      animation: prixClipFix 2s linear infinite ;
+    }
+
+    @keyframes rotate {
+      100%   {transform: rotate(360deg)}
+    }
+
+    @keyframes prixClipFix {
+        0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+        25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
+        50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+        75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
+        100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+    }
+</style>
+<!-- Footer -->
+<!-- Footer -->
+      </div>
+
+      <!-- Nav -->
+      <div class="navbars">
+        <a href="index.html" ><i class="fas fa-home fa-lg"></i></a>
+        <a href="pet.html"> <i class="fas fa-paw fa-lg"></i> </i></a>
+        <a href="appointment.html"><i class="fas fa-calendar-alt fa-lg"></i></i></a>
+        <a href="notification.html"  class="active"><i class="fas fa-bell fa-lg"></i></i></i></a>
+        <a href="vetchat.html" style="margin-right: 0px;"><i class="fas fa-comments  fa-lg"></i></a>
+      </div>
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="toastr/toastr.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+
+    <script>
+
+$('#addpet').on('click', function() {   
+
+  window.location.replace("/PETRIOTS/add_pet.html");
+
+});
+
+
+    </script>
+
+    <script>
+
+function checkScreenSize(mediaQuery) {
+  if (mediaQuery.matches) {
+    // Screen size is iPhone SE, update UI accordingly
+
+    var scrollElement = document.querySelector('.scroll');
+    scrollElement.style.maxHeight = '480px'; 
+
+  } else {
+
+    var scrollElement = document.querySelector('.scroll');
+    scrollElement.style.maxHeight = '690px'; 
+    // Screen size is not iPhone SE, update UI accordingly
+  }
+}
+
+var mediaQuery = window.matchMedia('(max-device-width: 400px) and (max-device-height: 800px) and (orientation: portrait)');
+checkScreenSize(mediaQuery);
+mediaQuery.addListener(checkScreenSize);
+    </script>
+<script>
+
+var firebaseConfig = {
+      apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+var database = firebase.database();
+const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+
+
+  async function isLoggedIn() {
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+  
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+window.onload = async function() {
+
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("/PETRIOTS/login/requirelogin.html");
+     
+  }else{
+    database.ref('Notifications/').orderByChild('petowner_id').equalTo(idowner).once('value', function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+    childSnapshot.ref.update({
+      isOpen: "Yes"
+    });
+  });
+});
+  }
+};
+
+var idowner;
+
+function handleIdOwner(id) {
+  // Do something with the idowner value here
+  idowner = id;
+}
+function resetCards() {
+  document.getElementById("pet-card-list").innerHTML = "";
+}
+
+var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+    var id = childSnapshot.val().ownerid;
+    handleIdOwner(id);
+  });
+
+  var notifRef = database.ref('Notifications').orderByChild('petowner_id').equalTo(idowner);
+  notifRef.on("value", function(snapshot) {
+    resetCards();
+  snapshot.forEach(function(childSnapshot) {
+
+      var notif = childSnapshot.val().notif;
+       var photo = childSnapshot.val().photo;
+      var cardContainer = document.createElement("div");
+      cardContainer.className = "col-xl-4 col-lg-6 mb-4";
+    
+      var card = document.createElement("div");
+      card.className = "card";
+      card.style.backgroundColor = "#FFFFFF";
+
+      var cardBody = document.createElement("div");
+      cardBody.className = "card-body";
+
+      var cardInfo = document.createElement("div");
+      cardInfo.className = "d-flex align-items-center item";
+
+      var imagenot = document.createElement("img");
+      imagenot.src = photo;
+      imagenot.alt = "";
+      imagenot.style.objectFit = "cover";
+      imagenot.style.width = "68px";
+      imagenot.style.height = "45px";
+      imagenot.style.border = "1px solid #92D1C3";
+      imagenot.className = "rounded-circle";
+
+
+      var petInfo = document.createElement("div");
+      petInfo.className = "ms-3";
+
+      var petNameElem = document.createElement("p");
+      petNameElem.className = "text-muted mb-0";
+      petNameElem.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      petNameElem.style.fontSize = "14px";
+      petNameElem.style.fontWeight = "400";
+      petNameElem.innerHTML = notif;
+
+
+
+      petInfo.appendChild(petNameElem);
+
+      cardInfo.appendChild(imagenot);
+      cardInfo.appendChild(petInfo);
+
+      cardBody.appendChild(cardInfo);
+      card.appendChild(cardBody);
+      cardContainer.appendChild(card);
+
+      document.getElementById("pet-card-list").appendChild(cardContainer);     
+       });
+       if ($("#pet-card-list .card").length > 0) {
+          // If it has cards, hide the loader
+          $("#loadsymp").hide();
+        } else {
+          // If it doesn't have any cards, show the loader and append the message
+          $("#loadsymp").show();
+          $("#pet-card-list").append('<div style="text-align:center; font-weight:300; padding-top:150px;"> <p class="text-muted mb-0" id="recent-symptoms">No notifications available</p> </div>');
+        }
+    });
+
+
+});
+
+
+
+    </script>
+<script>
+/*
+$('.card').on('click', function() {
+  var petId = $(this).attr('id');
+  alert(petId)
+  var url = '/PETRIOTS/petprofile.html?id=' + encodeURIComponent(petId);
+  window.location.replace(url);
+});
+
+*/
+
+
+
+</script>
+    
+  </body>
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="toastr/toastr.min.css">
+
+  </head>
+  
+  <body style="background-color: #F1F5FF;">
+      <nav class="navbar navbar-expand-lg" style="background-color: #92D1C3; ">
+        <!-- Container wrapper -->
+        <div class="container" style="background-color: #92D1C3; display:flex; flex-direction:column; align-items:center;text-align: center; ">
+          <a class="navbar-brand mt-2 mt-lg-0" href="index.html">
+            <div class="row" style="margin-right: 90px; margin-left: -100px;">
+            <i class="fas fa-angle-left fa-xs" style="color: white;"></i>
+          </div>
+            <span class="navbar-brand mb-0 h1" style="color: white; font-family: Segoe UI, Arial, sans-serif; font-weight: 500; font-size: 16px;">Symptoms</span>
+          </a>
+          </div>
+      </nav>
+
+      <div style="display: flex; justify-content: center; margin-top: 10px; margin-bottom: 14px;">
+      <div class="card rounded-pill" style="height:52px; background-color: #E2EDFA; width: 230px;"> 
+        <ul class="nav nav-pills nav-fill mb-3" id="ex1" role="tablist">
+          <li class="nav-item" role="presentation" >
+            <a
+              class="nav-link active"
+              id="ex2-tab-1"
+              data-mdb-toggle="pill"
+              href="#ex2-pills-1"
+              role="tab"
+              aria-controls="ex2-pills-1"
+              aria-selected="true"
+              style="height: 28px; margin-left: 20px; margin-top: 8px; line-height: 21px;  background-color: #E2EDFA; font-size: 11px;"
+              >Delivered</a
+            >
+          </li>
+          <li class="nav-item" role="presentation">
+            <a
+              class="nav-link"
+              id="ex2-tab-2"
+              data-mdb-toggle="pill"
+              href="#ex2-pills-2"
+              role="tab"
+              aria-controls="ex2-pills-2"
+              aria-selected="false"
+              style="height: 28px; line-height: 21px;  margin-top: 8px; background-color: #E2EDFA;  font-size: 11px;">
+              Result</a
+            >
+          </li>
+        </ul>
+        </div>
+    </div>
+      <!-- Content -->
+      <div class="container-fluid" style="position: relative; background-color: #F1F5FF;">
+        <div class="tab-content" id="ex2-content">
+          <div
+            class="tab-pane fade show active"
+            id="ex2-pills-1"
+            role="tabpanel"
+            aria-labelledby="ex2-tab-1"
+          >
+            <div id="pet-sym-list" class="row scroll">
+              <div class="loader" id="loadsymp" style="text-align: center;"></div>
+            </div> 
+          </div>
+          <div
+            class="tab-pane fade"
+            id="ex2-pills-2"
+            role="tabpanel"
+            aria-labelledby="ex2-tab-2"
+          >
+            <div id="pet-com-list" class="row scroll2"></div>
+          </div>
+        </div>
+       
+      </div> 
+        <button type="button" class="btn btn-primary btn-floating sizebtn" id = "addpet" style="position: absolute; bottom: 150px; right: 16px;">
+            <i class="fas fa-plus fa-lg"></i>
+        </button>
+
+        <div class="navbars">
+          <a href="index.html" ><i class="fas fa-home fa-lg"></i></a>
+          <a href="pet.html" class="active"> <i class="fas fa-paw fa-lg"></i> </i></a>
+          <a href="appointment.html"><i class="fas fa-calendar-alt fa-lg"></i></i></a>
+          <a href="notification.html" id="notification-id"><i class="fas fa-bell fa-lg"></i><span id="notification-count" style="color:black;"></span> </a>
+          <a href="vetchat.html" style="margin-right: 0px;"><i class="fas fa-comments  fa-lg"><span id="chatnotification-count" style="color:black;"></span></i></a>
+        </div>
+      </div>
+<style>
+
+.scroll {
+      max-height: 650px;
+      overflow-y: auto;
+    }
+.scroll2 {
+      max-height: 650px;
+      overflow-y: auto;
+    }
+.sizebtn{
+    background-color: #92D1C3;
+    height: 80px;
+    width: 80px;
+    }
+  .navbars {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #92D1C3;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  
+}
+.navbars a {
+  margin-right: 17px;
+  display: inline-block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  
+}
+
+.navbars a:hover {
+  background: #f1f1f1;
+  color: black;
+}
+
+.navbars a.active {
+  background-color: #04AA6D;
+  color: white;
+
+  
+}
+
+.overlay {
+    position: relative;
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;  
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+
+  .loader {
+      position: relative;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      top: 50%; 
+      left: 41%;
+      margin-top: 135px;
+      margin-bottom: 135px; 
+      animation: rotate 1s linear infinite
+    }
+    .loader::before {
+      content: "";
+      box-sizing: border-box;
+      position: absolute;
+      inset: 0px;
+      border-radius: 50%;
+      border: 5px solid #04AA6D;;
+      animation: prixClipFix 2s linear infinite ;
+    }
+
+    @keyframes rotate {
+      100%   {transform: rotate(360deg)}
+    }
+
+    @keyframes prixClipFix {
+        0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+        25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
+        50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+        75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
+        100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+    }
+    #notification-count {
+  position: absolute;
+  color: #fff; /* set the text color */
+  border-radius: 50%; /* create a circular shape */
+  padding: 2px 6px; /* add some padding to the text */
+  font-size: 8px;
+  margin: 0;
+
+}
+#chatnotification-count {
+  position: absolute;
+  color: #fff; /* set the text color */
+  border-radius: 50%; /* create a circular shape */
+  padding: 7px 6px; /* add some padding to the text */
+  font-size: 6px;
+ margin-top: -12px;
+
+}
+.custom-toast {
+  font-size: 7pt;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.custom-toast i {
+  font-size: 6px; /* adjust size as per your requirement */
+}
+    
+</style>
+<!-- Footer -->
+<!-- Footer -->
+<script>
+  function checkScreenSize(mediaQuery) {
+  if (mediaQuery.matches) {
+    // Screen size is iPhone SE, update UI accordingly
+    var scrollElement = document.querySelector('.scroll');
+    scrollElement.style.maxHeight = '340px'; 
+
+    var scrollElement1 = document.querySelector('.scroll2');
+    scrollElement1.style.maxHeight = '340px'; 
+
+  } else {
+
+    var scrollElement = document.querySelector('.scroll');
+    scrollElement.style.maxHeight = '650px'; 
+    
+    var scrollElement2 = document.querySelector('.scroll2');
+    scrollElement2.style.maxHeight = '650px'; 
+    // Screen size is not iPhone SE, update UI accordingly
+  }
+}
+
+var mediaQuery = window.matchMedia('(max-device-width: 400px) and (max-device-height: 800px) and (orientation: portrait)');
+checkScreenSize(mediaQuery);
+mediaQuery.addListener(checkScreenSize);
+</script>
+      
+
+      <!-- Nav -->
+    
+    
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="toastr/toastr.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+
+    <script>
+
+$('#addpet').on('click', function() {   
+
+  window.location.replace("setsymptom.html");
+
+});
+
+
+    </script>
+<script>
+
+var firebaseConfig = {
+      apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+var database = firebase.database();
+const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+
+
+  async function isLoggedIn() {
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+  
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("login/requirelogin.html");
+     
+  }else{
+  
+  
+  }
+};
+
+
+
+var idowner;
+
+function handleIdOwner(id) {
+  // Do something with the idowner value here
+  idowner = id;
+}
+
+function resetCards() {
+  document.getElementById("pet-sym-list").innerHTML = "";
+  document.getElementById("pet-com-list").innerHTML = "";
+}
+
+
+
+      
+var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+    var id = childSnapshot.val().ownerid;
+    handleIdOwner(id);
+  });
+
+
+var symPref = database.ref('Analytics').orderByChild('ownerid').equalTo(idowner);
+symPref.on("value", function(snapshot) {
+  resetCards();
+    snapshot.forEach(function(childSnapshot) {
+
+      var sid = childSnapshot.val().id;
+      var petname = childSnapshot.val().nop;
+      var time_date = childSnapshot.val().date;
+      var date_time = childSnapshot.val().date_released;
+      var photoUrl = childSnapshot.val().urlphoto;
+      var diag = childSnapshot.val().diag;
+      var status = childSnapshot.val().status;
+      
+      var cardContainer = document.createElement("div");
+      cardContainer.className = "col-xl-4 col-lg-6 mb-4";
+    
+      var card = document.createElement("div");
+      card.className = "card";
+      card.style.backgroundColor = "#FFFFFF";
+
+
+
+
+      var cardBody = document.createElement("div");
+      cardBody.className = "card-body";
+
+      var cardInfo = document.createElement("div");
+      cardInfo.className = "d-flex align-items-center item";
+
+      var image = document.createElement("img");
+      image.src = photoUrl;
+      image.alt = "";
+      image.style.objectFit = "cover";
+      image.style.width = "60px";
+      image.style.height = "60px";
+      image.style.border = "1px solid #92D1C3";
+      image.className = "rounded-circle";
+
+
+      var petInfo = document.createElement("div");
+      petInfo.className = "ms-3";
+
+      var petNameElem = document.createElement("p");
+      petNameElem.className = "fw-bold mb-1";
+      petNameElem.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      petNameElem.style.fontSize = "14px";
+      petNameElem.style.fontWeight = "300";
+      petNameElem.innerHTML = petname;
+     
+      var peTdate = document.createElement("p");
+      peTdate.className = "text-muted mb-0";
+      peTdate.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      peTdate.style.fontSize = "11px";
+      peTdate.style.fontWeight = "300";
+      peTdate.innerHTML = "Date delivered: " + time_date;
+
+
+      var noRecent = document.createElement("p");
+      noRecent.className = "text-muted mb-0";
+      noRecent.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      noRecent.style.fontSize = "11px";
+      noRecent.style.fontWeight = "300";
+      noRecent.innerHTML = "No recent delivered symptom";
+
+      var datePet = document.createElement("p");
+      datePet.className = "text-muted mb-0";
+      datePet.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      datePet.style.fontSize = "11px";
+      datePet.style.fontWeight = "300";
+      datePet.innerHTML = "Date released: " + date_time;
+      
+      var diagPet = document.createElement("p");
+      diagPet.className = "text-muted mb-0";
+      diagPet.style.fontFamily = "Segoe UI, Arial, sans-serif";
+      diagPet.style.fontSize = "10px";
+      diagPet.style.marginTop= "7px";
+      diagPet.style.fontWeight = "400";
+      diagPet.innerHTML = "<strong>Initial diagnosis:</strong> <br>" + diag + "<br>" + '<strong style ="font-weight:500;">Tap to view</strong>';
+
+
+      if (status == "Pending") {
+
+        $("#loadsymp").hide();
+        petInfo.appendChild(petNameElem);
+        petInfo.appendChild(peTdate);
+
+        cardInfo.appendChild(image);
+        cardInfo.appendChild(petInfo);
+
+        cardBody.appendChild(cardInfo);
+        card.appendChild(cardBody);
+        cardContainer.appendChild(card);
+        document.getElementById("pet-sym-list").appendChild(cardContainer);
+
+
+      }
+
+      if(status == "Complete"){
+        card.addEventListener('click', function() {
+      var url = 'view_symptom.html?sid=' + encodeURIComponent(sid);
+      window.location.replace(url);
+    });
+      petInfo.appendChild(petNameElem);
+      petInfo.appendChild(datePet);
+      petInfo.appendChild(diagPet);
+
+      cardInfo.appendChild(image);
+      cardInfo.appendChild(petInfo);
+      cardBody.appendChild(cardInfo);
+      card.appendChild(cardBody);
+      cardContainer.appendChild(card);
+      document.getElementById("pet-com-list").appendChild(cardContainer);
+      }
+
+      
+
+  
+
+    });
+
+    if ($("#pet-sym-list .card").length > 0) {
+          // If it has cards, hide the loader
+          $("#loadsymp").hide();
+        } else {
+          // If it doesn't have any cards, show the loader and append the message
+          $("#loadsymp").show();
+          $("#pet-sym-list").append('<div style="text-align:center; font-weight:300; padding-top:150px;"> <p class="text-muted mb-0" id="recent-symptoms">No recent delivered symptom</p> </div>');
+        }
+
+        if ($("#pet-com-list .card").length > 0) {
+          // If it has cards, hide the loader
+          $("#loadsymp").hide();
+        } else {
+          // If it doesn't have any cards, show the loader and append the message
+          $("#loadsymp").show();
+          $("#pet-com-list").append('<div style="text-align:center; font-weight:300; padding-top:150px;"> <p class="text-muted mb-0" id="recent-symptoms">No results</p> </div>');
+        }   
+    });
+    
+// NOTIFICATIONS
+var notifRefer = database.ref('Notifications').orderByChild('petowner_id').equalTo(idowner).limitToLast(1);
+notifRefer.on('child_added', function(snapshot) {
+  // Handle the new notification data here
+
+  var newNotification = snapshot.val();
+  var notificationTime = new Date(newNotification.timestamp); // Convert timestamp to Date object
+  var notificationTimeStr = notificationTime.toLocaleString(); // Convert Date object to human-readable string
+  var notifid = newNotification.notifid;
+  var stat = newNotification.status;
+
+
+  if(stat == "sent"){
+    var message = newNotification.notif;
+    toastr.options = {
+  "positionClass": "toast-top-center", 
+  "preventDuplicates": true, 
+  "timeOut": "2000", 
+  "toastClass": "custom-toast",
+  "fontSize": "8pt",
+  "fontFamily": "Segoe UI, Arial, sans-serif"
+    };
+    toastr.success(message,"Notification");
+    var newStat = {
+              status: "received",
+            };
+    database.ref('Notifications/' + notifid).update(newStat); 
+
+  }else{
+   
+  }
+  // Show the new notification and its timestamp using toastr
+  });
+
+  var count = 0;
+  
+  var counNotif = database.ref('Notifications').orderByChild('petowner_id').equalTo(idowner);
+  counNotif.on('child_added', function(childSnapshot) {
+    var status = childSnapshot.val().isOpen;
+    if(status === "No") {
+      var countElement = document.getElementById("notification-count");
+      count++;
+      countElement.style.backgroundColor = "#ff0000";
+      countElement.style.visibility = "visible";
+      countElement.textContent = count.toString();
+    }
+  });
+/* END OF NOTIFICATION */
+
+/* CHAT NOTIFICATION */
+var chatnotifRefer = database.ref('ChatNotif').orderByChild('ownerid').equalTo(idowner).limitToLast(1);
+chatnotifRefer.on('child_added', function(snapshot) {
+  // Handle the new notification data here
+
+  var chatnewNotification = snapshot.val();
+  var chatnotificationTime = new Date(chatnewNotification.timestamp); // Convert timestamp to Date object
+  var chatnotificationTimeStr = chatnotificationTime.toLocaleString(); // Convert Date object to human-readable string
+  var chatnotifid = chatnewNotification.cnotif;
+  var chatstat = chatnewNotification.status;
+
+
+  if(chatstat == "sent"){
+    var chatmessage = chatnewNotification.message;
+    toastr.options = {
+  "positionClass": "toast-top-center", 
+  "preventDuplicates": true, 
+  "timeOut": "2000", 
+  "toastClass": "custom-toast",
+  "fontSize": "8pt",
+  "fontFamily": "Segoe UI, Arial, sans-serif"
+    };
+    toastr.info(chatmessage,"Message");
+    var chatnewStat = {
+              status: "received",
+            };
+    database.ref('ChatNotif/' + chatnotifid).update(chatnewStat); 
+
+  }else{
+   
+  }
+  // Show the new notification and its timestamp using toastr
+  });
+  var chatcount = 0;
+  
+  var counNotifchat = database.ref('ChatNotif').orderByChild('ownerid').equalTo(idowner);
+  counNotifchat.on('child_added', function(childSnapshot) {
+    var chatstatus = childSnapshot.val().isOpen;
+    if(chatstatus === "No") {
+      var countElementchat = document.getElementById("chatnotification-count");
+      chatcount++;
+      countElementchat.style.backgroundColor = "#ff0000";
+      countElementchat.style.visibility = "visible";
+      
+      countElementchat.textContent = chatcount.toString();
+    }
+  });
+/* END OF CHAT NOTIFICATION */
+});
+    </script>
+
+<script>
+    $(document).ready(function() {
+      // Set background color of active nav item
+      $(".nav-link.active").css("background-color", "#92D1C3").css("color", "white");
+      $(".nav-link").not(".active").css("color", "#8C8C8D");
+    
+      $(".nav-link").click(function() {
+        $(".nav-link").removeClass("active").css("background-color", "#E2EDFA").css("color", "#8C8C8D");
+        $(this).addClass("active").css("background-color", "#92D1C3").css("color", "white");
+      });
+    });
+    
+        $('#pet-card-list').on('click', function() {   
+        
+         
+            window.location.replace("schedule_pet.html");
+        
+        });
+        
+        
+            </script>
+    
+  </body>
+</html>

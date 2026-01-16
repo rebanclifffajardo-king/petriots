@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+  </head>
+  
+  <body>
+   
+      
+    <div style="background-color: #92D1C3;height:300px;z-index: 1; ">
+    
+      <div style="float: left; margin-left: 28px; margin-top: 35px">
+        <a href="profile-page.html"> 
+        <i class="fas fa-angle-left" style="color: white;"></i>
+      </a>
+      </div>
+
+
+
+      <div style="margin-left: 60px; margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif;">
+          <p style="font-size: medium; text-align: center; color: white; margin-top: 0; margin-bottom: 0; padding-top: 35px;"></p>
+        </div> 
+               
+        <div style="display:flex; flex-direction:column; align-items:center;font-family: Segoe UI, Arial, sans-serif;position: relative;  margin-right: 70px;">
+          <p class="card-text small" style="margin-left: 60px; padding-top: 1px; margin-top: 0; margin-bottom: 0; position: relative;">
+            <img class="rounded-circle shimmerBG media" src="img/user.png" height="145" width="145" style="border: 2px solid white; object-fit: cover;" id="ownerprof">
+            <span style="position: absolute; bottom: 10px; right: 30px; transform: translate(50%, 50%); color: white; font-size: 30px;">
+              <label for="uploadowner" style="cursor: pointer;">
+                <i class="fas fa-plus-circle"></i>
+              </label>
+              <input type="file" id="uploadowner" style="display: none;" accept=".jpg, .jpeg, .png">
+            </span>
+          </p>
+          <p class="card-text small" style="padding-top: 1px; font-size: 20px; font-weight: 600;" id="petname"></p>
+        </div>
+        
+        
+      <!-- Navbar -->
+
+      <!-- Content -->
+      <div class="container" style="align-items: center; justify-content: center;text-align: center; margin-top: 10px; overflow: hidden;">
+
+  
+                <div class="card" style="justify-content: space-around;">
+                  <!-- Content inside Appointment -->
+                  <div class="card-body">
+                    <!-- Choices inside Appointment -->
+                    <div class="row row-cols-1 row-cols-lg-1 g-3">
+                      <!-- Vet visit -->
+                      <div class="col">
+                        <form>
+                          <div class="form-outline mb-3"  style="visibility: hidden; position: absolute;">
+                            <input type="text" id="ownerid" class="form-control" readonly/>
+                            <input type="text" id="uid" class="form-control" readonly/>
+                          </div>
+                            <!-- Name input -->
+                            <div class="form-outline mb-3">
+                              <input type="text" id="firstName" class="form-control" />
+                              <label class="form-label" for="firstName">First Name</label>
+                            </div>
+
+                            <div class="form-outline mb-3">
+                                <input type="text" id="lastName" class="form-control"  />
+                                <label class="form-label" for="lastName">Last Name</label>
+                            </div>
+
+                            <!-- Contact number input -->
+                            <div class="form-outline mb-3">
+                                <input type="tel" id="phonenumber" class="form-control"  />
+                                <label class="form-label" for="phonenumber">Contact</label>
+                              </div>
+                          
+                            <!-- Email input -->
+                            <div class="form-outline mb-3">
+                              <input type="email" id="pemail" class="form-control" readonly/>
+                              <label class="form-label" for="pemail">Email</label>
+                            </div>
+                          
+                            <!-- Message input -->
+                            <div class="form-outline mb-3">
+                              <textarea class="form-control" id="paddress" rows="3" ></textarea>
+                              <label class="form-label" for="paddress">Address</label>
+                            </div>
+                          
+                            <!-- Submit button -->
+                            <button type="button" class="btn btn-primary btn-block" style="background-color: #92D1C3; box-shadow: none;" id="btnsave">Save</button>
+                            <button type="button" class="btn btn-secondary btn-block">Cancel</button>
+                          </form>
+                      </div>
+                      <!-- Vet visit -->
+
+                      
+                    </div>
+                    <!-- Choices inside Appointment -->
+                  </div>
+                  <!-- Content inside Appointment -->
+                </div>
+            
+          <!-- Right Card -->
+
+        </div>
+        <!-- Grid/Column -->
+      </div>
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-storage.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+  </body>
+</html>
+<style>
+
+body {
+  overflow: hidden;
+}
+</style>
+</style>
+<script>
+  var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+          authDomain: "petriots-9ae02.firebaseapp.com",
+          databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+          projectId: "petriots-9ae02",
+          storageBucket: "petriots-9ae02.appspot.com",
+          messagingSenderId: "728168171570",
+          appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+          measurementId: "G-GVBQPKNDJ1"
+  };
+  
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  
+  var database = firebase.database();
+  var storage = firebase.storage();
+  const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+
+
+  async function isLoggedIn() {
+    var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+    const snapshot = await myRefes.once('value');
+    if (snapshot.exists()) {
+      // Access the first child node of the snapshot
+      var petOwnerData = snapshot.val()[Object.keys(snapshot.val())[0]];
+      var id = petOwnerData.ownerid;
+      
+      var uid = petOwnerData.uid;
+      var firstName = petOwnerData.firstName;
+      var lastName = petOwnerData.lastName;
+      var email = petOwnerData.email;
+      var phone = petOwnerData.pnum;
+      var address = petOwnerData.address;
+      var photourl = petOwnerData.photoUrl;
+  
+      document.getElementById("ownerid").value = id;
+
+      document.getElementById("uid").value = uid;
+      document.getElementById("firstName").classList.add("active")
+      document.getElementById("firstName").value = firstName;
+
+      document.getElementById("lastName").classList.add("active")
+      document.getElementById("lastName").value = lastName;
+      
+      document.getElementById("phonenumber").value = phone;
+      document.getElementById("phonenumber").classList.add("active")
+      
+      document.getElementById("pemail").classList.add("active")
+      document.getElementById("pemail").value = email;
+     
+      if(address === undefined){
+        document.getElementById("paddress").classList.add("active");
+      document.getElementById("paddress").value = "Address not set";
+      }else{
+        document.getElementById("paddress").classList.add("active");
+        document.getElementById("paddress").value = address;
+      }
+      
+
+
+      if(photourl === undefined){
+        document.getElementById("ownerprof").src = "img/user.png";
+      }else{
+       
+        document.getElementById("ownerprof").src = photourl;
+      }
+      
+
+      return true;
+    } else {
+      return false;
+    }
+  }
+  window.onload = async function() {
+    if (!await isLoggedIn()) {
+   
+      window.location.replace("login/requirelogin.html");
+       
+    }else{
+    
+    
+    }
+  };
+
+var ownerProfImg = document.getElementById("ownerprof");
+var uploadOwnerInput = document.getElementById("uploadowner");
+
+uploadOwnerInput.addEventListener("change", function() {
+  var file = this.files[0];
+  var reader = new FileReader();
+  reader.addEventListener("load", function() {
+    ownerProfImg.setAttribute("src", reader.result);
+    ownerProfImg.style.objectFit="cover";
+  });
+  reader.readAsDataURL(file);
+});
+
+var idpetowner;
+
+firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+    // User is signed in.
+    idpetowner = user.uid;
+  } else {
+    // No user is signed in.
+   alert("No user is signed in.");
+  }
+
+    $('#btnsave').on('click', function() {
+
+      firebase.auth().onAuthStateChanged(function(user) {
+        
+      // Get the pet information from the form
+      var oid = $("#ownerid").val();
+      var idpetowner = $("#uid").val();
+      var firstname = $('#firstName').val();
+      var lastname = $('#lastName').val();
+      var pnum = $("#phonenumber").val();
+      var address = $("#paddress").val();
+      var photoFile = document.getElementById("uploadowner").files[0];
+
+      if(photoFile === undefined){
+        var newPetsr = {
+            firstName: firstname,
+            lastName: lastname,
+            pnum: pnum,
+            address: address,
+          };  
+          database.ref('PetOwners/' + oid).update(newPetsr);  
+          window.location.replace("successupdateowner.html");
+      }else{
+      // User is signed in, now check if the user is authorized to access the storage bucket
+      var storageRef = firebase.storage().ref();
+      var photoRef = storageRef.child("owner-photos/" + user.uid + "/" + photoFile.name);
+      photoRef.put(photoFile).then(function(snapshot) {
+        // Get the download URL for the photo and store it in the Realtime Database along with the pet information
+        photoRef.getDownloadURL().then(function(photoUrl) {
+          var newPet = {
+            firstName: firstname,
+            lastName: lastname,
+            pnum: pnum,
+            address: address,
+            photoUrl: photoUrl
+          };  
+          database.ref('PetOwners/' + oid).update(newPet);   
+          // Show a success message and reset the for
+          window.location.replace("successupdateowner.html");
+        });
+      }).catch(function(error) {
+        // Handle errors here
+        console.log(error);
+      });
+
+    }
+ 
+  
+  });
+
+        });
+  });
+  </script>

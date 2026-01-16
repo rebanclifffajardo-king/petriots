@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+  </head>
+  
+  <body style="background-color: white;">
+    <!-- Start your project here-->
+      <!-- Navbar -->
+    
+  <div class="container">  </div>
+      
+        <div style="background-color: #92D1C3;height:300px;z-index: 1; ">
+
+            <div style="float: left; margin-left: 28px; margin-top: 35px">
+              <a href="appointment.html"> 
+              <i class="fas fa-angle-left" style="color: white;"></i>
+            </a>
+            </div>
+            <div class="dropdown" style="float: right; margin-top: 28px; margin-right: 28px;">
+              <button
+                class="btn btn-primary btn-floating dropdown-toggle hidden-arrow"
+                type="button"
+                id="dropdownMenuButton2"
+                data-mdb-toggle="dropdown"
+                aria-expanded="false"
+                style="background-color: #92D1C3; box-shadow: none;"
+              >
+           
+              <i class="fas fa-ellipsis-v fa-lg"></i>
+            
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lg-start" aria-labelledby="dropdownMenuButton2">
+                <li><a class="dropdown-item" href="#"> <i class="fas fa-user-alt pe-2"></i>My Profile</a></li>
+                <li><a class="dropdown-item" href="#"> <i class="fas fa-cog pe-2"></i>Settings</a></li>
+                <li><a class="dropdown-item" id="logoutUser"> <i class="fas fa-door-open pe-2"></i>Logout</a></li>
+              </ul>
+            </div>
+            <div style="margin-left: 60px; margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif;">
+                <p style="font-size: medium; text-align: center; color: white; margin-top: 0; margin-bottom: 0; padding-top: 35px;">Appointment details</p>
+              </div>              
+              <div style="margin-left: 60px; margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif;">            
+              <p class="card-text small"  style="margin-left: 10px; padding-top: 10px;  margin-top: 0; margin-bottom: 0;">
+                  <img src="img/setapt.png" height="195" width="245">                  
+                </p>
+          </div>
+        
+      <!-- Content -->
+      <div class="container-fluid scrollable-container" style="border-radius: 35px; background-color:white; position: fixed; top:205px; height: 900px;" id="idcon"> 
+
+        <div class="card" style="margin-top: 15px; background-color: white;  box-shadow: none; font-family: Segoe UI, Arial, sans-serif;">         
+          <form class="form needs-validation" novalidate>
+          <div class="card-body">
+            
+
+              <div class="col-md-6 col-12" style="visibility: hidden; position: absolute;" >
+                <div class="form-group">
+                    <div class="form-outline">
+                        <input type="text" id="aptid" class="form-control " readonly/>
+                      </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-12" style="visibility: hidden; position: absolute;" >
+              <div class="form-group">
+                  <div class="form-outline">
+                      <input type="text" id="petid" class="form-control " readonly/>
+                    </div>
+              </div>
+          </div>
+
+                <div class="col-md-6 col-12" style="margin-top: 15px;">
+                    <div class="form-group">
+                        <label class="form-label" for="petselect" style="font-weight: 500;">Set appointment for:</label>
+                        <select class="choices form-select" id="petselect" style=" background-color: #F1F5FF;" id="pettype" required>
+                            <option selected disabled value="">--- Select pet---</option>                            
+                        </select>
+                        <div class="invalid-feedback" style="margin-bottom: 0px;">
+                          Please select a pet.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-12" style="margin-top: 30px;">
+                    <div class="form-group">
+                      <label class="form-label" for="aptdate" style="display: inline-block; width: 100px; font-weight: 500;">Set Date:</label>
+                      <input placeholder="Select date" type="date" id="aptdate" class="form-control" style="display: inline-block; width: calc(100% - 110px); background-color: #F1F5FF;" required>
+                      <div class="invalid-feedback" style="margin-top: -20px; margin-left: 105px;">Please provide a Date.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 col-12" style="margin-top: 15px;">
+                    <div class="form-group">
+                      <label class="form-label" for="apttime" style="display: inline-block; width: 100px; font-weight: 500;">Time:</label>
+                      <input placeholder="Select date" type="time" id="apttime" class="form-control" style="display: inline-block; width: calc(100% - 110px); background-color: #F1F5FF;" required>
+                      <div class="invalid-feedback" style="margin-top: -20px; margin-left: 105px;">Please provide a Time.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 col-12" style="margin-top: 5px;">
+                    <div class="form-group">
+                        <label class="form-label" for="pettype" style="font-weight: 500;" >Type of appointment:</label>
+                        <select class="choices form-select" style="background-color: #F1F5FF; margin-top: -5px;" id="pettype" required>                       
+                            <option selected disabled value="">--- Select type of appointment---</option>
+                            <option value="Check-up">Check-up</option>
+                            <option value="Surgery">Surgery</option>
+                            <option value="Vaccination">Vaccination</option>
+                            <option value="Grooming">Grooming</option>
+                            <option value="Deworming">Deworming</option>
+                        </select>
+                        <div class="invalid-feedback" style="margin-bottom: 0px;">
+                          Please select appointment.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-outline" style="margin-top: 30px;">
+                    <textarea class="form-control" id="aptdesc" rows="4"></textarea>
+                    <label class="form-label" for="aptdesc" >Note</label>
+                  </div>
+                </div>
+              </form>
+          </div>
+        </div>
+     <!-- Grid/Column -->
+    </div>
+      <div class="navbars">
+        <button type="button" id="btnbookapt" class="btn btn-primary btn-lg" style="width: 290px; text-transform: none; background-color: #92D1C3; margin-top: 30px; margin-bottom: 30px;">Set appointment</button>
+       
+      </div>
+    
+        <!-- Footer -->
+<!-- Footer -->
+<style>
+
+.scroll {
+    max-height: 450px;
+    overflow-y: auto;
+        }
+
+  .img-left {
+  float: left;
+  margin-right: 20px;
+}
+.scrollable-container {
+  height: 900px;
+  overflow: auto;
+}
+
+
+  .navbars {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #F1F5FF;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  
+}
+.navbars a {
+  margin-right: 17px;
+  display: inline-block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  
+}
+
+.navbars a:hover {
+  background: #f1f1f1;
+  color: black;
+}
+
+.navbars a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.containerwidth{
+
+    width: 60%;
+}
+.overlay {
+    position: relative;
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+
+  #time-picker-container {
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  display: none;
+}
+
+#time-picker-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#time-picker-container li {
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+#time-picker-container li:hover {
+  background-color: #ccc;
+}
+
+</style>
+
+<script>
+
+    
+</script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <script type="text/javascript"></script>
+
+   <script>
+
+function checkScreenSize(mediaQuery) {
+  if (mediaQuery.matches) {
+    // Screen size is iPhone SE, update UI accordingly
+    const cardbody = document.querySelector('.card-body');
+    cardbody.style.marginTop = '-30px';
+const petSelect = document.getElementById('petselect');
+petSelect.style.width = '230px';
+petSelect.style.fontSize = '10px';
+
+const aptDate = document.getElementById('aptdate');
+aptDate.style.width = 'calc(100% - 110px)';
+aptDate.style.fontSize = '10px';
+
+const aptTime = document.getElementById('apttime');
+aptTime.style.width = 'calc(100% - 110px)';
+aptTime.style.fontSize = '10px';
+
+const aptType = document.getElementById('pettype');
+aptType.style.width = '230px';
+aptType.style.fontSize = '10px';
+
+const label = document.querySelector('label[for="aptdate"]');
+label.style.fontSize = '13px';
+const label1 = document.querySelector('label[for="apttime"]');
+label1.style.fontSize = '13px';
+const label2 = document.querySelector('label[for="pettype"]');
+label2.style.fontSize = '13px';
+const label3 = document.querySelector('label[for="petselect"]');
+label3.style.fontSize = '13px';
+const label4 = document.querySelector('label[for="aptdesc"]');
+label4.style.fontSize = '13px';
+
+const textarea = document.getElementById('aptdesc');
+textarea.rows = 2; // Change the number of rows to 4
+
+const img = document.querySelector('img[src="img/setapt.png"]');
+
+img.setAttribute('height', '158');
+img.setAttribute('width', '230');
+
+const btnBookApt = document.getElementById('btnbookapt');
+btnBookApt.style.backgroundColor = '#92D1C3'; // change background color to orange
+btnBookApt.style.marginTop = '10px'; // change margin-top to 20px
+btnBookApt.style.marginBottom = '10px'; // change margin-top to 20px
+btnBookApt.style.width = '190px';
+btnBookApt.style.fontSize = '12px';
+  } else {
+
+    const petSelect = document.getElementById('petselect');
+petSelect.style.width = '';
+petSelect.style.fontSize = '';
+
+const aptDate = document.getElementById('aptdate');
+aptDate.style.width = 'calc(100% - 110px)';
+aptDate.style.fontSize = '';
+
+const aptTime = document.getElementById('apttime');
+aptTime.style.width = 'calc(100% - 110px)';
+aptTime.style.fontSize = '';
+
+const aptType = document.getElementById('pettype');
+aptType.style.width = '';
+aptType.style.fontSize = '';
+
+const label = document.querySelector('label[for="aptdate"]');
+label.style.fontSize = '';
+const label1 = document.querySelector('label[for="apttime"]');
+label1.style.fontSize = '';
+const label2 = document.querySelector('label[for="pettype"]');
+label2.style.fontSize = '';
+const label3 = document.querySelector('label[for="petselect"]');
+label3.style.fontSize = '';
+const label4 = document.querySelector('label[for="aptdesc"]');
+label4.style.fontSize = '';
+
+const container = document.querySelector('label[for="aptdesc"]');
+
+
+ // Screen size is not iPhone SE, update UI accordingly
+  }
+}
+
+var mediaQuery = window.matchMedia('(max-device-width: 400px) and (max-device-height: 800px) and (orientation: portrait)');
+checkScreenSize(mediaQuery);
+mediaQuery.addListener(checkScreenSize);
+   </script> 
+<script>
+
+    var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+  const emails = JSON.parse(sessionStorage.getItem('emaillog'));
+   
+  var database = firebase.database();
+
+  var firstname,lastname;
+  var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+  myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+ 
+    firstname = childSnapshot.val().firstName;
+     lastname = childSnapshot.val().lastName;
+
+  });
+});
+
+
+
+
+var idowner;
+
+function handleIdOwner(id) {
+  // Do something with the idowner value here
+  idowner = id;
+}
+
+var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+    var id = childSnapshot.val().ownerid;
+    handleIdOwner(id);
+  });
+
+  var selectElement = document.getElementById('petselect');
+  var petidElement = document.getElementById('petid');
+// Construct the reference to fetch the pet data for the given owner
+
+var petsRef = database.ref('Pets').orderByChild('ownerid').equalTo(idowner);
+petsRef.on("value", function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+      var petidValue  = childSnapshot.val().petid;
+      var petName = childSnapshot.val().pname;
+      var breed = childSnapshot.val().breed;
+   
+        // Create a new option element
+      var optionElement = document.createElement('option');
+
+      // Set the value and text of the option element
+      optionElement.value = petName;
+      optionElement.textContent = petName + "(" + breed +")";
+
+      // Add the option element to the select element
+      selectElement.appendChild(optionElement);
+
+      selectElement.addEventListener('change', function() {
+          if (selectElement.value === petName) {
+            petidElement.value = petidValue;
+          }else if(selectElement.value === ""){
+            petidElement.value = "";
+          }
+        });
+            
+        });
+    });
+  });
+
+  $('#btnbookapt').on('click', function(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  
+  var forms = document.querySelectorAll('.needs-validation');
+  Array.prototype.slice.call(forms).forEach(function (form) {
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      return;
+    } else {
+      var ownerid = idowner; 
+      var owername = firstname+ " " +lastname; 
+      var petid = $("#petid").val();
+      var petname = $("#petselect").val();
+      var date = $("#aptdate").val();
+      var time = $("#apttime").val();
+      var type = $("#pettype").val();
+      var desc = $("#aptdesc").val();
+      var stat = "Pending";
+      
+      var dateObj = new Date(date);
+      var formattedDate = dateObj.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+      
+      var timeObj = new Date("2000-01-01T" + time);
+      var formattedTime = timeObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      
+      var newapTRef = database.ref('Appointments').push();
+      var aptid = "APT" + newapTRef.key;
+
+      var newApt = {
+        apt_id:aptid,
+        pet_id:petid,
+        pet_name: petname,
+        apt_date: formattedDate,
+        apt_time: formattedTime,
+        apt_type: type,
+        apt_stat:stat,
+        apt_desc: desc,
+        petowner:owername,
+        petowner_id:ownerid,
+      };
+      database.ref('Appointments/' + aptid).set(newApt);   
+      
+      $("#petid").val("");
+      $("#petselect").val("");
+      $("#aptdate").val("");
+      $("#apttime").val("");
+      $("#pettype").val("");
+      $("#aptdesc").val("");
+      
+      window.location.replace("successapt.html");
+    }
+  });
+});
+
+</script>
+
+<script>
+async function isLoggedIn() {
+  const emailss = JSON.parse(sessionStorage.getItem('emaillog')); 
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emailss);
+
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("login/requirelogin.html");
+    
+    
+  }else{
+  }
+};
+</script>
+  </body>
+</html>

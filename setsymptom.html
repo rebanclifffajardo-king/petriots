@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <!-- Include Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  </head>
+  
+  <body style="background-color: #F1F5FF;">
+    <!-- Start your project here-->
+      <!-- Navbar -->
+
+      <nav class="navbar navbar-expand-lg" style="background-color: #92D1C3; ">
+        <!-- Container wrapper -->
+        <div class="container" style="background-color: #92D1C3; display:flex; flex-direction:column; align-items:center;text-align: center; ">
+          <a class="navbar-brand mt-2 mt-lg-0" href="index.html">
+            <div class="row" style="margin-right: 90px; margin-left: -80px;">
+            <i class="fas fa-angle-left fa-xs" style="color: white;"></i>
+          </div>
+            <span class="navbar-brand mb-0 h1" style="color: white; font-family: Segoe UI, Arial, sans-serif; font-weight: 500; font-size: 16px;margin-left: 10px;">Choose a pet</span>
+          </a>
+          </div>
+      </nav>  
+      <!-- Content -->
+      <div class="container-fluid scrollable-container" style="position:fixed; background-color: #F1F5FF;">
+   
+          <div style="text-align: center;">
+              <div class="swiper-container card" style="margin-top: 80px; height: 500px;  background-color: #F1F5FF; box-shadow: none; font-family: Segoe UI, Arial, sans-serif;">
+            <div class="swiper-wrapper"></div>
+            <div class="swiper-button-prev" style="color: #92D1C3;"></div>
+            <div class="swiper-button-next" style="color: #92D1C3;"></div>
+
+          </div> 
+          
+          <div class="form-group">
+            <div class="form-outline" style="visibility: hidden;">
+                <input type="text" id="petid" class="form-control " readonly/>
+              </div>
+        </div>
+        </div>   
+
+        
+</div>
+<style>
+
+.scrollable-container {
+  height: 730px;
+
+}
+  .navbars {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color:#F1F5FF;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  
+}
+.navbars a {
+  margin-right: 17px;
+  display: inline-block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  
+}
+
+.navbars a:hover {
+  background: #f1f1f1;
+  color: black;
+}
+
+.navbars a.active {
+  background-color: #04AA6D;
+  color: white;
+
+  
+}
+
+.overlay {
+    position: relative;
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;  
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+ 
+</style>
+<!-- Footer -->
+<!-- Footer -->
+     
+
+      <!-- Nav -->
+      <div class="navbars">
+        <button type="button" id="btnselect" class="btn btn-primary btn-lg" style="width: 290px; text-transform: none; background-color: #92D1C3; margin-top: 30px; margin-bottom: 30px;">Select</button>
+       
+      </div>
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+
+    <script>
+
+$('#addpet').on('click', function() {   
+
+  window.location.replace("setsymptom.html");
+
+});
+
+
+    </script>
+<script>
+
+var firebaseConfig = {
+      apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+var database = firebase.database();
+const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+
+alert(emails)
+  async function isLoggedIn() {
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+  
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("login/requirelogin.html");
+     
+  }else{
+  
+  
+  }
+};
+
+
+ </script>
+
+<script>
+
+var idowner;
+
+function handleIdOwner(id) {
+  // Do something with the idowner value here
+  idowner = id;
+}
+
+var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+    var id = childSnapshot.val().ownerid;
+    handleIdOwner(id);
+  });
+
+var petsRef = database.ref('Pets').orderByChild('ownerid').equalTo(idowner);
+
+petsRef.on('value', (snapshot) => {
+  // Get the data from the snapshot
+  const data = snapshot.val();
+
+  // Map the data to an array of image URLs
+  const imageUrls = Object.values(data).map((pet) => pet.photoUrl);
+  const pname = Object.values(data).map((pet) => pet.pname);
+  const breeder = Object.values(data).map((pet) => pet.breed);
+  const petid = Object.values(data).map((pet) => pet.petid);
+
+  
+  // Create a new Swiper instance
+  const mySwiper = new Swiper('.swiper-container', {
+  // Configure the swiper options
+  loop: true,
+  slidesPerView: 1,
+  spaceBetween: 10,
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+});
+
+  imageUrls.forEach((imageUrl,index) => {
+    const slide = document.createElement('div');
+    slide.classList.add('swiper-slide');
+    slide.setAttribute('data-petid', petid[index]);
+    
+    const image = document.createElement('img');
+    image.height = '210';
+    image.width = '210';
+    image.src = imageUrl;
+    image.className = "rounded-circle";
+    image.style.objectFit = "cover";
+    image.style.marginTop = '40px'
+    image.style.marginBottom= '15px'
+    image.style.border = '2px solid #92D1C3';
+    slide.appendChild(image);
+
+    const petName = document.createElement('p');
+    petName.innerText = pname[index];
+    petName.style.fontWeight = '500';
+    petName.style.fontSize = '25px';
+    slide.appendChild(petName);
+
+    const petbreed = document.createElement('small');
+    petbreed.innerText ="Breed:" + " "+ breeder[index];
+    slide.appendChild(petbreed);
+
+    
+    mySwiper.appendSlide(slide);
+
+    if (index === 0) {
+      document.getElementById('petid').value = petid[0];
+    }
+  });
+
+  
+  mySwiper.on('slideChange', function() {
+  const activeSlide = mySwiper.slides[mySwiper.activeIndex]; // get the active slide element
+  const petid = activeSlide.dataset.petid; // get the petid from the data attribute
+  document.getElementById('petid').value = petid; // update the petid input field with the current petid
+});
+});
+});
+</script>
+
+
+<script>
+
+$('#btnselect').on('click', function() {
+var idpet = $("#petid").val();
+
+var url = 'testpet.html?petid=' + encodeURIComponent(idpet);
+window.location.replace(url);
+
+});
+</script>
+
+
+
+<script>
+    $(document).ready(function() {
+      // Set background color of active nav item
+      $(".nav-link.active").css("background-color", "#92D1C3").css("color", "white");
+      $(".nav-link").not(".active").css("color", "#8C8C8D");
+    
+      $(".nav-link").click(function() {
+        $(".nav-link").removeClass("active").css("background-color", "#E2EDFA").css("color", "#8C8C8D");
+        $(this).addClass("active").css("background-color", "#92D1C3").css("color", "white");
+      });
+    });
+    
+        $('#pet-card-list').on('click', function() {   
+        
+         
+            window.location.replace("schedule_pet.html");
+        
+        });
+        
+        
+            </script>
+    
+  </body>
+</html>

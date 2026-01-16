@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+  </head>
+  
+  <body style="background-color: #F1F5FF;">
+   
+    <nav class="navbar navbar-expand-lg" style="background-color: #92D1C3; ">
+      <!-- Container wrapper -->
+      <div class="container" style="background-color: #92D1C3; display:flex; flex-direction:column; align-items:center;text-align: center; ">
+        <a class="navbar-brand mt-2 mt-lg-0" href="index.html">
+          <div class="row" style="margin-right: 90px; margin-left: -80px;">
+          <i class="fas fa-angle-left fa-xs" style="color: white;"></i>
+        </div>
+          <span class="navbar-brand mb-0 h1" style="color: white; font-family: Segoe UI, Arial, sans-serif; font-weight: 500; font-size: 16px;margin-left: 10px;">Symptoms</span>
+        </a>
+        </div>
+    </nav>  
+  
+      
+    <div style="background-color: #92D1C3;height:220px;z-index: 1; border-radius: 40px;margin-top: -50px;"> 
+        <div style="text-align:center;font-family: Segoe UI, Arial, sans-serif;">            
+            <p class="card-text small"  style="padding-top: 75px;  margin-top: 0; margin-bottom: 0;">
+                <img class="rounded-circle" src="" height="118" width="118" style="border:2px solid white ;" id ="petprof">                  
+              </p>
+              <p class="card-text small"  style=" padding-top: 1px; font-size: 15px; font-weight: 600;" id="petname">
+              </p>
+        </div>    
+    </div>
+      <div class="container-fluid " style="position: relative; background-color: #F1F5FF;"> 
+    
+        <div class="card" style="margin-top: 18px; background-color: #F1F5FF;">
+            <h1 style="margin-left:10px;font-size:14px; font-family: Segoe UI, Arial, sans-serif; padding-top:35px; font-weight: 400;" >
+                Please check the boxes of the symptoms your pet are showing:</h1>
+            <div class="card-body" style="font-family: Segoe UI, Arial, sans-serif; font-size: 14px; text-align: center;">
+              <form class="form needs-validation" novalidate>
+                <div class="row" style="justify-content: center;">
+                    <div class="col-md-6 col-12" style="visibility: hidden; position: absolute;" >
+                        <div class="form-group">
+                            <div class="form-outline">
+                                <input type="text" id="symp_id" class="form-control " readonly />
+                              </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12" style="visibility: hidden; position: absolute;" >
+                        <div class="form-group">
+                            <div class="form-outline">
+                                <input type="text" id="owner_id" class="form-control " readonly />
+                              </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12" style="visibility: hidden; position: absolute;" >
+                        <div class="form-group">
+                            <div class="form-outline">
+                                <input type="text" id="date_time" class="form-control "  readonly/>
+                              </div>
+                        </div>
+                    </div>
+                        <div class="col-md-6 col-12">
+                            <div class="form-group">
+                                <label for="country-floating" style="margin-top: 10px;">
+                                   1. Vomitting?
+                                </label>
+                                <div style="display: inline; margin-left: 78px;">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="pvomit" id="vomitp1" value="1" required/>
+                                    <label class="form-check-label" for="vomitp1">Yes</label>
+                                  </div>
+                                  
+                                  <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="pvomit" id="vomitp2" value="0" required/>
+                                    <label class="form-check-label" for="vomitp2">No</label>
+                                  </div>
+                                  <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                                </div> 
+                            </div>
+                        </div><hr>
+    
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: -10px;">
+                               2. Loss appetite?
+                            </label>
+                            <div style="display: inline; margin-left: 60px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pappt" id="apptp1" value="1" required/>
+                                <label class="form-check-label" for="apptp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pappt" id="apptp2" value="0" required/>
+                                <label class="form-check-label" for="apptp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr>
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: -10px;">
+                               3. Having lethargy?
+                            </label>
+                            <div style="display: inline; margin-left: 45px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="plethargy" id="lethargyp1" value="1" required/>
+                                <label class="form-check-label" for="lethargyp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="plethargy" id="lethargyp2" value="0" required/>
+                                <label class="form-check-label" for="lethargyp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr>
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                               4. Having fever?
+                            </label>
+                            <div style="display: inline; margin-left: 67px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pfever" id="feverp1" value="1" required/>
+                                <label class="form-check-label" for="feverp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pfever" id="feverp2" value="0" required/>
+                                <label class="form-check-label" for="feverp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr>
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                               5. Coughing or sneezing?
+                            </label>
+                            <div style="display: inline; margin-left: 10px">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pcough" id="coughp1" value="1" required/>
+                                <label class="form-check-label" for="coughp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pcough" id="coughp2" value="0" required/>
+                                <label class="form-check-label" for="coughp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr>
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                               6. Having diarrhea?
+                            </label>
+                            <div style="display: inline; margin-left: 51px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pdiarh" id="diarhp1" value="1" required/>
+                                <label class="form-check-label" for="inlineRadio1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pdiarh" id="diarhp2" value="0" required/>
+                                <label class="form-check-label" for="diarhp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr> 
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                               7. Losing weight?
+                            </label>
+                            <div style="display: inline; margin-left:55px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pweight" id="weightp1" value="1" required/>
+                                <label class="form-check-label" for="weightp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pweight" id="weightp2" value="0" required/>
+                                <label class="form-check-label" for="weightp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr> 
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                              8. Drooling?
+                            </label>
+                            <div style="display: inline; margin-left: 75px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pdrool" id="droolp1" value="1" required/>
+                                <label class="form-check-label" for="droolp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pdrool" id="droolp2" value="0" required/>
+                                <label class="form-check-label" for="droolp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr> 
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                            9. Having nasal discharge?
+                            </label>
+                            <div style="display: inline; margin-left: 7px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pnasal" id="nasalp1" value="1" required/>
+                                <label class="form-check-label" for="nasalp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="pnasal" id="nasalp2" value="0" required/>
+                                <label class="form-check-label" for="nasalp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                  
+                    <hr> 
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                            10. Limping?
+                            </label>
+                            <div style="display: inline; margin-left: 75px;">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="plimp" id="limpp1" value="1" required/>
+                                <label class="form-check-label" for="limpp1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="plimp" id="limpp2" value="0" required/>
+                                <label class="form-check-label" for="limpp2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                    
+                  
+                    <hr> 
+                    <div class="col-md-6 col-12">
+                        <div class="form-group">
+                            <label for="country-floating" style="margin-top: 0px;">
+                            11. Aggressive?
+                            </label>
+                            <div style="display: inline; margin-left: 61px">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="paggre" id="aggrep1" value="1" required/>
+                                <label class="form-check-label" for="aggrep1">Yes</label>
+                              </div>
+                              
+                              <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="paggre" id="aggrep2" value="0" required/>
+                                <label class="form-check-label" for="aggrep2">No</label>
+                              </div>
+                              <div class="invalid-feedback" style="margin-top: 0px; margin-bottom: 0px;">Please select Yes or No.</div>
+                            </div> 
+                        </div>
+                    </div>
+                    
+                  
+                    <hr> 
+                                   
+                    <div class="col-md-6 col-12"  style="text-align: center; margin-top: 25px;">
+                        <button type="button" class="btn btn-primary" style="background-color: #92D1C3; width: 290px;text-transform: none;font-size: 14px;font-weight: 400;" id="btnsubmit">Submit</button>
+    
+                    </div>
+                </div>
+            </form>
+
+    </div>
+</div>
+        </div>        
+      </div>
+      <!-- Nav -->
+      <!-- Content -->
+ 
+<style>
+    .scrollable-container {
+      height: 730px;
+      overflow: auto;
+    }
+    .sizebtn{
+        background-color: #92D1C3;
+        height: 80px;
+        width: 80px;
+        }
+      .navbars {
+        display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #92D1C3;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      
+    }
+    .navbars a {
+      margin-right: 17px;
+      display: inline-block;
+      color: #f2f2f2;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-size: 17px;
+      
+    }
+    
+    .navbars a:hover {
+      background: #f1f1f1;
+      color: black;
+    }
+    
+    .navbars a.active {
+      background-color: #04AA6D;
+      color: white;
+    
+      
+    }
+    
+    .overlay {
+        position: relative;
+      }
+    
+      .overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        z-index: 1;
+      }
+    
+      .datepicker {
+      display: inline-block;
+      font-size: 16px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    </style>     
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+   
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-storage.js"></script>
+        <!-- MDB -->
+
+    <script>
+   /*   
+function checkScreenSize(mediaQuery) {
+  if (mediaQuery.matches) {
+
+    const form = document.querySelector('.form');
+    form.style.fontSize = '11px';
+
+    var nasaldisElement = document.getElementById("nasaldis");
+    nasaldisElement.style.marginLeft = "26px";
+
+    
+    var coughsneElement = document.getElementById("coughsne");
+    coughsneElement.style.marginLeft = "21px";
+  } else {
+    const form = document.querySelector('.form');
+    form.style.fontSize = '';
+
+    var nasaldisElement = document.getElementById("nasaldis");
+    nasaldisElement.style.marginLeft = "7px";
+
+
+  }
+}
+
+var mediaQuery = window.matchMedia('(max-device-width: 400px) and (max-device-height: 800px) and (orientation: portrait)');
+checkScreenSize(mediaQuery);
+mediaQuery.addListener(checkScreenSize);*/
+    </script>
+<script>
+    $(document).ready(function(){
+
+        var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    var storage = firebase.storage();
+    var database = firebase.database();
+
+
+const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+async function isLoggedIn() {
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+    window.location.replace("login/requirelogin.html");
+     
+  }else{
+  
+  
+  }
+};
+var urlphoto;
+var urlParams = new URLSearchParams(window.location.search);
+var petId = urlParams.get("petid");
+
+
+var current_datetime = new Date();
+
+// Format the date as a string (MM/DD/YY)
+var month = current_datetime.getMonth() + 1;
+var day = current_datetime.getDate();
+var year = current_datetime.getFullYear().toString().substr(-2);
+var formatted_date = month + "/" + day + "/" + year;
+
+// Format the time as a string in 12-hour format with AM/PM
+var hours = current_datetime.getHours();
+var minutes = current_datetime.getMinutes();
+var am_pm = hours >= 12 ? "PM" : "AM";
+hours = hours % 12;
+hours = hours ? hours : 12; // the hour '0' should be '12'
+minutes = minutes < 10 ? "0" + minutes : minutes;
+var formatted_time = hours + ":" + minutes + " " + am_pm;
+
+// Combine the formatted date and time into a single string
+var formatted_datetime = formatted_date + " " + formatted_time;
+
+// Set the value of the input element
+document.getElementById("date_time").value = formatted_datetime;
+
+var petsRef = database.ref('Pets').orderByChild('petid').equalTo(petId);
+  
+  // Attach a listener to the reference to fetch the pet data
+            petsRef.on("value", function(snapshot) {
+            snapshot.forEach(function(childSnapshot) {
+
+
+                var petName = childSnapshot.val().pname;
+                
+                var idowner = childSnapshot.val().ownerid;
+                var petphoto = childSnapshot.val().photoUrl;
+                document.getElementById("petprof").src = petphoto;
+                document.getElementById("petprof").style.objectFit="cover";
+
+                var petNameElem = document.getElementById("petname");
+                petNameElem.textContent = petName;
+      
+                $("#owner_id").val(idowner);
+
+             
+                
+                urlphoto  = petphoto;
+        });
+
+
+
+$('#btnsubmit').on('click', function() {
+    var forms = document.querySelectorAll('.needs-validation')
+
+
+    var id = $("#symp_id").val();
+    var petId = urlParams.get("petid");
+    var petname = $("#petname").text();
+    var dtime = $("#date_time").val();
+    var id_owner =  $("#owner_id").val();
+    var vomit = parseInt($('input[name=pvomit]:checked').val());
+    var appetite = parseInt($('input[name=pappt]:checked').val());
+    var lethargy = parseInt($('input[name=plethargy]:checked').val());
+    var fever = parseInt($('input[name=pfever]:checked').val());
+    var scough = parseInt($('input[name=pcough]:checked').val());
+    var diarrhea = parseInt($('input[name=pdiarh]:checked').val());
+    var weight = parseInt($('input[name=pweight]:checked').val());
+    var drool = parseInt($('input[name=pdrool]:checked').val());
+    var nasal = parseInt($('input[name=pnasal]:checked').val());
+    var limp = parseInt($('input[name=plimp]:checked').val());
+    var aggressive = parseInt($('input[name=paggre]:checked').val());
+
+    var diag = "Unknown";
+    var status = "Pending";
+
+
+    Array.prototype.slice.call(forms).forEach(function (form) {
+    if (!form.checkValidity()) {
+      event.preventDefault()
+      event.stopPropagation()
+    } else {
+    // Generate a new unique key for the pet registration
+    var newSymRef = database.ref('Analytics').push();
+
+// Get the unique ID generated by push()
+    var symId = "S" + newSymRef.key;
+
+    var newSymp = {
+            urlphoto:urlphoto,
+            id: symId,
+            nop: petname,
+            pet_id: petId,
+            date:dtime,
+            diag: diag,
+            status: status,
+            ownerid:id_owner,
+            vomit: vomit,
+            appetite:appetite,
+            lethargy: lethargy,
+            fever:fever,
+            cough_sneeze:scough,
+            diarrhea:diarrhea,
+            weight_loss:weight,
+            drool:drool,
+            nasal:nasal,
+            limp:limp,
+            aggressive:aggressive,                
+        };
+        database.ref('Analytics/' + symId).set(newSymp);   
+
+                $('input[name=pvomit]:checked').prop('checked', false);
+                $('input[name=pappt]:checked').prop('checked', false);
+                $('input[name=plethargy]:checked').prop('checked', false);
+                $('input[name=pfever]:checked').prop('checked', false);
+                $('input[name=pcough]:checked').prop('checked', false);
+                $('input[name=pdiarh]:checked').prop('checked', false);
+                $('input[name=pweight]:checked').prop('checked', false);
+                $('input[name=pdrool]:checked').prop('checked', false);
+                $('input[name=pnasal]:checked').prop('checked', false);
+                $('input[name=plimp]:checked').prop('checked', false);
+                $('input[name=paggre]:checked').prop('checked', false);
+                $("#date_time").val("");
+                generateId().then(function(id) {
+                    input.value = id;
+                });
+                window.location.replace("successanalytics.html");
+              }
+              form.classList.add('was-validated');
+                });
+          });
+        });
+});
+    </script>
+ 
+    
+    
+  </body>
+</html>

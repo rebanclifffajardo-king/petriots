@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+  </head>
+  
+  <body style="background-color: #F1F5FF; ">
+    <!-- Start your project here-->
+      <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg" style="background-color: #92D1C3;">
+        <!-- Container wrapper -->
+        <div class="container" style="background-color: #92D1C3;">
+          <!-- Navbar brand -->
+          <a class="navbar-brand mt-2 mt-lg-0" href="appointment.html">
+            <i class="fas fa-angle-left fa-xs" style="color: white;"></i>
+
+            <span class="navbar-brand mb-0 h1" style="margin-left: 135px;color: white; font-family: Segoe UI, Arial, sans-serif; font-weight: 500; font-size: 16px;">Schedule</span>
+          </a>
+          </div>
+          <!-- Collapsible wrapper -->
+        </div>
+        <!-- Container wrapper -->
+      </nav>
+  <div style="background-color: #F1F5FF;height:300px;z-index: 1; ">
+
+
+      <div style=" margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif; ">
+          <p style="font-size: medium; text-align: center; color: white; margin-top: 0; margin-bottom: 0; padding-top: 35px;"></p>
+        </div>              
+        <div style="text-align:center;font-family: Segoe UI, Arial, sans-serif;">            
+        <p class="card-text small"  style="padding-top: 1px;  margin-top: 0; margin-bottom: 0;">
+            <img class="rounded-circle shimmerBG media" src="" height="118" width="118" style="border:2px solid white ;" id ="petprof">                  
+          </p>
+          <p class="card-text small"  style=" padding-top: 1px; font-size: 15px; font-weight: 600;" id="petname">
+          </p>
+    </div>
+
+      <div class="container-fluid" style="position: relative; background-color: #F1F5FF; margin-top: 10px;">
+        <div class="card rounded-pill" style="height:52px; background-color: #E2EDFA;"> 
+          <ul class="nav nav-pills nav-fill mb-3" id="ex1" role="tablist">
+            <li class="nav-item" role="presentation" >
+              <a
+                class="nav-link active"
+                id="ex2-tab-1"
+                data-mdb-toggle="pill"
+                href="#ex2-pills-1"
+                role="tab"
+                aria-controls="ex2-pills-1"
+                aria-selected="true"
+                style="height: 28px; margin-left: 20px; margin-top: 8px; line-height: 21px;  background-color: #E2EDFA;"
+                >Upcoming</a
+              >
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link"
+                id="ex2-tab-2"
+                data-mdb-toggle="pill"
+                href="#ex2-pills-2"
+                role="tab"
+                aria-controls="ex2-pills-2"
+                aria-selected="false"
+                style="height: 28px; line-height: 21px;  margin-top: 8px; background-color: #E2EDFA;">
+                Complete</a
+              >
+            </li>
+            <li class="nav-item" role="presentation">
+              <a
+                class="nav-link"
+                id="ex2-tab-3"
+                data-mdb-toggle="pill"
+                href="#ex2-pills-3"
+                role="tab"
+                aria-controls="ex2-pills-3"
+                aria-selected="false"
+                style="height: 28px; line-height: 21px;   margin-top: 8px;background-color: #E2EDFA;">
+                Cancel</a
+              >
+            </li>
+          </ul>
+          </div>
+     <!-- Pills navs -->
+ 
+<!-- Pills navs -->
+
+<!-- Pills content -->
+<div class="tab-content" id="ex2-content">
+  <div
+    class="tab-pane fade show active"
+    id="ex2-pills-1"
+    role="tabpanel"
+    aria-labelledby="ex2-tab-1"
+  >
+    <div id="pet-card-up" class="row scroll" style="margin-top: 15px;">
+      <div class="loader" id="loadsymp" style="text-align: center;"></div> 
+    </div>
+  </div>
+  
+  <div
+    class="tab-pane fade"
+    id="ex2-pills-2"
+    role="tabpanel"
+    aria-labelledby="ex2-tab-2"
+  >
+  <div id="pet-card-complete" class="row scroll1" style="margin-top: 15px;">
+    <div class="loader" id="loadsymp" style="text-align: center;"></div> 
+
+  </div>
+</div>
+
+  <div
+    class="tab-pane fade"
+    id="ex2-pills-3"
+    role="tabpanel"
+    aria-labelledby="ex2-tab-3"
+  >
+  <div id="pet-card-can" class="row scroll2" style="margin-top: 15px;">
+    <div class="loader" id="loadsymp" style="text-align: center;"></div> 
+
+  </div>
+  </div>
+</div>
+
+</div>           
+
+
+<style>
+  .shimmerBG {
+    animation-duration: 2.2s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+    background: #ddd;
+    background: linear-gradient(to right, #F6F6F6 8%, #F0F0F0 18%, #F6F6F6 33%);
+    background-size: 1200px 100%;
+}
+
+
+@-webkit-keyframes shimmer {
+    0% {
+        background-position: -100% 0;
+    }
+    100% {
+        background-position: 100% 0;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1200px 0;
+    }
+    100% {
+        background-position: 1200px 0;
+    }
+}
+  
+    .media {
+      margin: 0;
+    height: 145;
+    width: 145;
+}
+  .scroll {
+            max-height: 450px;
+            overflow-y: auto;
+        }
+  .scroll1 {
+            max-height: 450px;
+            overflow-y: auto;
+        }
+  .scroll2{
+            max-height: 450px;
+            overflow-y: auto;
+        }                 
+  .scrollable-container {
+          height: 730px;
+          overflow: auto;
+        }
+  .sizebtn{
+            background-color: #92D1C3;
+            height: 80px;
+            width: 80px;
+            }
+  .scnavbars {
+            display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          background-color: #92D1C3;
+          position: fixed;
+          bottom: 0;
+          width: 100%;
+          
+        }
+  .scnavbars a {
+          margin-right: 17px;
+          display: inline-block;
+          color: #f2f2f2;
+          text-align: center;
+          padding: 14px 16px;
+          text-decoration: none;
+          font-size: 17px;
+          
+        }
+        
+.scnavbars a:hover {
+          background: #f1f1f1;
+          color: black;
+        }
+        
+        .scnavbars a.active {
+          background-color: #04AA6D;
+          color: white;
+        
+          
+        }
+        
+.overlay {
+    position: relative;
+      }
+        
+.overlay::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 1;
+          }
+
+.loader {
+      position: relative;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      top: 50%; 
+      left: 41%;
+      margin-top: 135px;
+      margin-bottom: 135px; 
+      animation: rotate 1s linear infinite
+    }
+    .loader::before {
+      content: "";
+      box-sizing: border-box;
+      position: absolute;
+      inset: 0px;
+      border-radius: 50%;
+      border: 5px solid #04AA6D;;
+      animation: prixClipFix 2s linear infinite ;
+    }
+
+    @keyframes rotate {
+      100%   {transform: rotate(360deg)}
+    }
+
+    @keyframes prixClipFix {
+        0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+        25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
+        50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+        75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
+        100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+    }          
+        </style>
+        <!-- Footer -->
+        <!-- Footer -->
+              </div>
+        
+              <!-- Nav -->
+              <div class="scnavbars">
+                <a href="index.html" ><i class="fas fa-home fa-lg"></i></a>
+                <a href="pet.html" > <i class="fas fa-paw fa-lg"></i> </a>
+                <a href="appointment.html" class="active"><i class="fas fa-calendar-alt fa-lg"></i></a>
+                <a href="notification.html" ><i class="fas fa-bell fa-lg"></i></i></i></a>
+                <a href="vetchat.html" ><i class="fas fa-comments  fa-lg"></i></a>
+              </div>
+            
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+<script>
+
+function checkScreenSize(mediaQuery) {
+  if (mediaQuery.matches) {
+    // Screen size is iPhone SE, update UI accordingly
+
+    var scrollElement = document.querySelector('.scroll');
+    scrollElement.style.maxHeight = '265px'; 
+    var scrollElement1 = document.querySelector('.scroll1');
+    scrollElement1.style.maxHeight = '265px'; 
+    var scrollElement4 = document.querySelector('.scroll2');
+    scrollElement4.style.maxHeight = '265px'; 
+
+  } else {
+    var scrollElement3 = document.querySelector('.scroll2');
+    scrollElement3.style.maxHeight = '450px'; 
+    var scrollElement2 = document.querySelector('.scroll1');
+    scrollElement2.style.maxHeight = '450px'; 
+    var scrollElement = document.querySelector('.scroll');
+    scrollElement.style.maxHeight = '450px'; 
+    // Screen size is not iPhone SE, update UI accordingly
+  }
+}
+
+var mediaQuery = window.matchMedia('(max-device-width: 400px) and (max-device-height: 800px) and (orientation: portrait)');
+checkScreenSize(mediaQuery);
+mediaQuery.addListener(checkScreenSize);
+</script>
+<script>
+
+var firebaseConfig = {
+      apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+var database = firebase.database();
+const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+
+
+  async function isLoggedIn() {
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+  
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("login/requirelogin.html");
+     
+  }else{
+  
+  
+  }
+};
+
+
+var urlParams = new URLSearchParams(window.location.search);
+        var petId = urlParams.get("petid");
+ 
+ var petphoto;
+
+var petsRef = database.ref('Pets').orderByChild('petid').equalTo(petId);
+petsRef.on("value", function(snapshot) {
+
+    snapshot.forEach(function(childSnapshot) {
+
+     petphoto = childSnapshot.val().photoUrl;
+     var petName = childSnapshot.val().pname;
+
+     document.getElementById("petprof").src = petphoto;
+     document.getElementById("petprof").style.objectFit="cover";
+     var petNameElem = document.getElementById("petname");
+      petNameElem.textContent = petName;
+    });
+});
+
+
+function resetCards() {
+  document.getElementById("pet-card-up").innerHTML = "";
+  document.getElementById("pet-card-complete").innerHTML = "";
+  document.getElementById("pet-card-can").innerHTML = "";
+}
+
+  var petsRef = database.ref('Appointments').orderByChild('pet_id').equalTo(petId);
+
+
+  petsRef.on("value", function(snapshot) {
+    resetCards();
+    snapshot.forEach(function(childSnapshot) {
+  
+
+      var aptid = childSnapshot.val().apt_id;
+      var aptdesc = childSnapshot.val().apt_desc;
+      var apttype = childSnapshot.val().apt_type;
+      var apt_date = childSnapshot.val().apt_date;
+      var apt_time = childSnapshot.val().apt_time;
+      var aptstat = childSnapshot.val().apt_stat;
+
+ 
+      
+      var cardContainer = document.createElement("div");
+      cardContainer.className = "col-xl-4 col-lg-6 mb-4";
+    
+      var card = document.createElement("div");
+      card.className = "card";
+      card.style.backgroundColor = "#FFFFFF";
+
+      var cardBody = document.createElement("div");
+      cardBody.className = "card-body";
+
+      var cardInfo = document.createElement("div");
+      cardInfo.className = "d-flex align-items-center item";
+
+     
+
+      var schedimage = document.createElement("img");
+
+      if(apttype =="Check-up"){ 
+        schedimage.src = "img/check.png";
+      }else if( apttype == "Vaccination"){
+        schedimage.src = "img/vacc.png";
+      }
+      else if( apttype == "Surgery"){
+        schedimage.src = "img/surgery.png";
+      }
+      else if( apttype == "Grooming"){
+        schedimage.src = "img/groom.png";
+      }
+
+      schedimage.alt = "";
+      schedimage.style.width = "60px";
+      schedimage.style.height = "60px";
+      schedimage.style.border = "1px solid #92D1C3";
+      schedimage.className = "rounded-circle";
+
+      var aptInfo = document.createElement("div");
+      aptInfo.className = "ms-3";
+      
+      var type = document.createElement("p");
+      type.className = "fw-bold mb-1";
+      type.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      type.style.fontSize = "15px";
+      type.style.fontWeight = "300";
+      type.innerHTML = apttype +"(" + aptstat +")";
+
+      var desc = document.createElement("p");
+      desc.className = "text-muted mb-0";
+      desc.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      desc.style.fontSize = "12px";
+      desc.style.fontWeight = "300";
+      desc.innerHTML =  "ID: " + aptid;
+
+      var aptdate = document.createElement("p");
+      aptdate.className = "text-muted mb-0";
+      aptdate.style.fontFamily ="Segoe UI, Arial, sans-serif";
+      aptdate.style.fontSize = "9px";
+      aptdate.style.fontWeight = "300";
+      aptdate.innerHTML ='<i class="fas fa-calendar-alt fa-lg">' + " "+ apt_date +" &nbsp "+'<i class="far fa-clock"></i>' + " " + apt_time;
+
+     
+
+      var rschedcancel = document.createElement("button");
+      rschedcancel.className = "btn btn-secondary rounded-pill";
+      rschedcancel.style.marginTop="15px";
+      rschedcancel.style.marginLeft="15px";
+      rschedcancel.style.float="left";
+      rschedcancel.innerHTML = "Cancel"
+
+      var rschedbutton = document.createElement("button");
+      rschedbutton.className = "btn btn-primary rounded-pill";
+      rschedbutton.style.backgroundColor="#92D1C3";
+      rschedbutton.style.marginTop="15px";
+      rschedbutton.style.width="175px";
+      rschedbutton.style.float="right";
+      rschedbutton.innerHTML = "Reschedule"
+
+      var crschedbutton = document.createElement("button");
+      crschedbutton.className = "btn btn-secondary rounded-pill";
+      crschedbutton.style.marginTop="15px";
+      crschedbutton.style.width="175px";
+      crschedbutton.style.float="right";
+      crschedbutton.innerHTML = "Cancel"
+
+      aptInfo.appendChild(type);
+      aptInfo.appendChild(desc);
+      aptInfo.appendChild(aptdate);
+    
+
+      cardInfo.appendChild(schedimage);
+      cardInfo.appendChild(aptInfo);
+   
+    
+
+      if(aptstat =="Pending"){
+      cardBody.appendChild(cardInfo);
+      cardBody.appendChild(rschedcancel);
+      cardBody.appendChild(rschedbutton);
+      card.appendChild(cardBody);
+      cardContainer.appendChild(card);
+
+        document.getElementById("pet-card-up").appendChild(cardContainer);
+      }
+
+      if(aptstat =="Confirmed"){
+
+       
+        cardBody.appendChild(cardInfo);
+        cardBody.appendChild(crschedbutton);
+        card.appendChild(cardBody);
+        cardContainer.appendChild(card);
+  
+       document.getElementById("pet-card-up").appendChild(cardContainer);
+        }
+  
+
+      
+      if(aptstat =="Complete"){
+        cardBody.appendChild(cardInfo);
+        card.appendChild(cardBody);
+        cardContainer.appendChild(card);
+         document.getElementById("pet-card-complete").appendChild(cardContainer);
+      }
+      
+
+      if(aptstat =="Cancelled"){
+        cardBody.appendChild(cardInfo);
+        card.appendChild(cardBody);
+        cardContainer.appendChild(card);
+        document.getElementById("pet-card-can").appendChild(cardContainer);
+      }
+
+    });
+    if ($("#pet-card-up .card").length > 0) {
+          // If it has cards, hide the loader
+          $("#loadsymp").hide();
+
+        } else {
+          // If it doesn't have any cards, show the loader and append the message
+          $("#loadsymp").show();
+          $("#pet-card-up").append('<div style="text-align:center; font-weight:300; padding-top:150px;"> <p class="text-muted mb-0" id="recent-symptoms">No upcoming appointment</p> </div>');
+        }
+
+        if ($("#pet-card-can .card").length > 0) {
+          // If it has cards, hide the loader
+          $("#loadsymp").hide();
+        } else {
+          // If it doesn't have any cards, show the loader and append the message
+          $("#loadsymp").show();
+          $("#pet-card-can").append('<div style="text-align:center; font-weight:300; padding-top:150px;"> <p class="text-muted mb-0" id="recent-symptoms">No recent data </p> </div>');
+        }     
+        if ($("#pet-card-complete .card").length > 0) {
+          // If it has cards, hide the loader
+          $("#loadsymp").hide();
+        } else {
+          // If it doesn't have any cards, show the loader and append the message
+          $("#loadsymp").show();
+          $("#pet-card-complete").append('<div style="text-align:center; font-weight:300; padding-top:150px;"> <p class="text-muted mb-0" id="recent-symptoms">No recent data </p> </div>');
+        }
+});
+</script>
+
+<script>
+$(document).ready(function() {
+  // Set background color of active nav item
+  $(".nav-link.active").css("background-color", "#92D1C3").css("color", "white");
+  $(".nav-link").not(".active").css("color", "#8C8C8D");
+
+  $(".nav-link").click(function() {
+    $(".nav-link").removeClass("active").css("background-color", "#E2EDFA").css("color", "#8C8C8D");
+    $(this).addClass("active").css("background-color", "#92D1C3").css("color", "white");
+  });
+});
+
+    $('#pet-card-list').on('click', function() {   
+    
+     
+        window.location.replace("schedule_pet.html");
+    
+    });
+    
+    
+        </script>
+    
+  </body>
+</html>

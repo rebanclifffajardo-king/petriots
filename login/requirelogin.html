@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script
+            src="https://kit.fontawesome.com/64d58efce2.js"
+            crossorigin="anonymous"
+        ></script>
+        <title>Sign In & Sign Up Form</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="forms-container">
+                <div class="signin-signup">
+                    <form action="" class="sign-in-form" style="margin-bottom: 220px;">
+                       
+                        <small class="title" style="text-align: center; font-weight: 200; font-size: x-large;">You need to sign in to access this page.</small>
+                        <input type="button" value="Sign in" id="btnsignin" class="btn solid">
+                    </form>
+                </div>
+            </div>
+
+    
+        </div>
+
+        <script src="app.js"></script>
+
+
+
+    </body>
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+
+<script>
+$('#btnsignin').on('click', function() {
+    window.location.replace("./index.html");
+}); 
+</script>

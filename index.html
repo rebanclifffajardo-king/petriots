@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="toastr/toastr.min.css">
+
+
+  </head>
+  
+  <body style="background-color: #F1F5FF;" class="overlay">
+    <!-- Start your project here-->
+      <!-- Navbar -->
+    
+  <div class="container">  </div>
+      
+        <div style="background-color: #92D1C3;height:300px;z-index: 1; ">
+            <div class="dropdown" style="float: right; margin-top: 40px; margin-right: 28px;">
+              <button
+                class="btn btn-primary btn-floating dropdown-toggle hidden-arrow"
+                type="button"
+                id="dropdownMenuButton2"
+                data-mdb-toggle="dropdown"
+                aria-expanded="false"
+                style="background-color: #92D1C3; box-shadow: none;"
+              >
+                <i class="fas fa-cog  fa-2x"></i>
+             
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lg-start" aria-labelledby="dropdownMenuButton2">
+                <li><a class="dropdown-item" href="account-page.html"> <i class="fas fa-user-alt pe-2"></i>My Profile</a></li>
+                <li><a class="dropdown-item" href="feedback.html"> <i class="fas fa-bullhorn" style="margin-right: 8px;"></i>Send us feedback</a></li>
+                <li><a class="dropdown-item" id="logoutUser"> <i class="fas fa-door-open pe-2"></i>Logout</a></li>
+              </ul>
+            </div>
+          <h1 style="color:#F9FAFE; margin-left: 39px; top: 20px; font-size:x-large; font-family: Segoe UI, Arial, sans-serif; padding-top: 42px; font-weight: 500;" >
+           Welcome </h1>   
+       <div class="topdash" style="text-align:center;">
+        <div style="display:flex; flex-direction:column; align-items:center;margin-right: 60px; font-family: Segoe UI, Arial, sans-serif; color: white; font-size: 14px;">
+          <img src="img/girl.png" height="175" width="155" style="margin-right: 120px;margin-bottom: -150px;">
+          <p style="margin-left: 181px; margin-bottom: 2px; font-weight: 500;"> Do your own test</p>
+          <p style="margin-left: 172px; margin-bottom:  2px; font-weight: 300;">Is your pet sick?</p>
+          <p style="margin-left: 171px; margin-bottom:  5px; font-weight: 300;">Take today's test</p>
+          <button type="button" class="btn btn-secondary btn-sm" style="margin-left: 150px;  font-size: small; border-radius: 15px;  text-transform: none; margin-bottom: 20px;" id ="testbtn">Test Now</button>
+
+                    </div>
+              </div>
+        </div>
+      <!-- Content -->
+  
+      <div class="container-fluid overlay" id="idcon"> 
+      
+        <h6 style="margin-left: -145px; margin-top: 18px;font-size: 14px;text-align: center;justify-content: center;font-weight: 600;">Is your pet ill right now?</h6>
+          <p style="margin-left:-86px;font-size: 10px;text-align: center;justify-content: center;">If your pet feels sick and needs immediate help</p>
+            <p style="margin-left:-110px;margin-top:-20px;font-size: 10px;text-align: center;justify-content: center;">please call or SMS us immediately for help.</p>
+          <div style="text-align: center; justify-content: center; align-items: center; margin-bottom: -45px;" id="btnemer">
+            <a class="btn text-white" style="background-color: #ee3737; margin-right:10px;"  href="tel:09278381840" role="button">
+              <i class="fas fa-phone me-2"></i>
+              Call Now
+            </a>
+            <a class="btn text-white" style="background-color: #55acee;" href="sms:09208381840&body=ENTER_MESSAGE_HERE" role="button">
+              <i class="fas fa-comment me-2"></i>
+              Send SMS
+            </a>
+          </div>
+       
+          <div class="row"  style="justify-content: center;margin-top: 50px; ">
+            
+          <a href="appointment.html" class="card cardesgn">
+            <div class="card-body" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <img src="img/aptm.png" height="110" width="110"  style="margin-top: -30px;">
+              <p style="text-align: center; font-size: 12px; font-weight:600; color:  #A5A5A7;">Appointments</p>
+            </div>
+          </a>
+
+          <a href="symptoms.html" class="card cardesgn1">
+            <div class="card-body" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <img src="img/symp.png" height="110" width="110" style="margin-top: -30px;">
+              <p style="text-align: center; font-size: 12px; font-weight:600; color:  #A5A5A7; margin-top: -15px;">Check Symptoms</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="row" style="justify-content: center; ">
+          <a href="pet.html" class="card cardesgn2">
+            <div class="card-body" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <img src="img/pawprint.png" height="80" width="80">
+              <p style="text-align: center; font-size: 13px; font-weight:600; color:  #A5A5A7;">Pets</p>
+             
+            </div>
+          </a>
+          <a href="vetchat.html" class="card cardesgn3" >
+            <div class="card-body" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+              <img src="img/email.png" height="80" width="80">
+              <p style="text-align: center; font-size: 13px; font-weight:600; color:  #A5A5A7;">Chat</p>
+                </div>
+              </a>
+       </div>
+    
+  </div>
+        <div class="navbars overlay" id="idnav">
+          <a href="index.html" class="active"><i class="fas fa-home fa-lg"></i></a>
+          <a href="pet.html"> <i class="fas fa-paw fa-lg"></i> </i></a>
+          <a href="appointment.html"><i class="fas fa-calendar-alt fa-lg"></i></i></a>
+          <a href="notification.html" id="notification-id"><i class="fas fa-bell fa-lg"></i><span id="notification-count" style="color:black;"></span> </a>
+          <a href="vetchat.html" style="margin-right: 0px;"><i class="fas fa-comments  fa-lg"><span id="chatnotification-count" style="color:black;"></span></i></a>
+        </div>
+<!-- Footer -->
+<!-- Footer -->
+<style>
+
+.scroll {
+      max-height:290px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+.container-fluid {
+  position: fixed;
+  top: 230px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto; /* add scroll bar when content overflows */
+  border-radius: 55px;
+  background-color: #F1F5FF;
+  font-family: Segoe UI, Arial, sans-serif;
+}
+
+.card {
+  width: 45%;
+  margin: 10px;
+}
+
+.cardesgn{
+  width: 9rem; 
+  height: 8rem; 
+  border: 1px solid #ccc;
+  background-color: #F1F5FF; 
+  box-shadow: none;
+}
+
+.cardesgn1{
+  width: 9rem; 
+  height: 8rem; 
+  border: 1px solid #ccc;
+  background-color: #F1F5FF; 
+  box-shadow: none;
+}
+
+
+.cardesgn2{
+  width: 9rem; 
+  height: 8rem; 
+  border: 1px solid #ccc;
+  background-color: #F1F5FF; 
+  box-shadow: none;
+}
+
+.cardesgn3{
+  width: 9rem; 
+  height: 8rem; 
+  border: 1px solid #ccc;
+  background-color: #F1F5FF; 
+  box-shadow: none;
+}
+.topdash {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+  .img-left {
+  float: left;
+  margin-right: 20px;
+}
+.scrollable-container {
+  height: 730px;
+  overflow-y: auto;
+}
+
+#idcon {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f1f1f1;
+}
+
+  .navbars {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #92D1C3;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  
+}
+.navbars a {
+  margin-right: 17px;
+  display: inline-block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  
+}
+
+.navbars a:hover {
+  background: #f1f1f1;
+  color: black;
+}
+
+.navbars a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.containerwidth{
+
+    width: 60%;
+}
+.overlay {
+    position: relative;
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+  #notification-count {
+  position: absolute;
+  color: #fff; /* set the text color */
+  border-radius: 50%; /* create a circular shape */
+  padding: 2px 6px; /* add some padding to the text */
+  font-size: 8px;
+  margin: 0;
+
+}
+#chatnotification-count {
+  position: absolute;
+  color: #fff; /* set the text color */
+  border-radius: 50%; /* create a circular shape */
+  padding: 7px 6px; /* add some padding to the text */
+  font-size: 6px;
+ margin-top: -12px;
+
+}
+.custom-toast {
+  font-size: 7pt;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.custom-toast i {
+  font-size: 6px; /* adjust size as per your requirement */
+}
+</style>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+    <script src="toastr/toastr.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <script type="text/javascript"></script>
+  <script>
+
+function checkScreenSize(mediaQuery) {
+  const img = document.querySelector('img[src="img/aptm.png"]');
+  const img1 = document.querySelector('img[src="img/symp.png"]');
+  const img2 = document.querySelector('img[src="img/email.png"]');
+  const img3 = document.querySelector('img[src="img/pawprint.png"]');
+  const btn = document.querySelector('a[href="tel:09278381840"]');
+  
+  const btn1 = document.querySelector('a[href="sms:09208381840&body=ENTER_MESSAGE_HERE"]');
+
+  const card = document.querySelector('.cardesgn');
+  const card1 = document.querySelector('.cardesgn1');
+  const card2= document.querySelector('.cardesgn2');
+  const card3 = document.querySelector('.cardesgn3');
+
+  if (mediaQuery.matches) {
+    // Screen size is iPhone SE, update UI accordingly
+
+    card.style.width = '7rem';
+    card.style.height = '6rem';
+    card.style.border = '1px solid #ccc';
+    card.style.backgroundColor = '#F1F5FF';
+    card.style.boxShadow = 'none';
+
+    card1.style.width = '7rem';
+    card1.style.height = '6rem';
+    card1.style.border = '1px solid #ccc';
+    card1.style.backgroundColor = '#F1F5FF';
+    card1.style.boxShadow = 'none';
+
+
+    card2.style.width = '7rem';
+    card2.style.height = '6rem';
+    card2.style.border = '1px solid #ccc';
+    card2.style.backgroundColor = '#F1F5FF';
+    card2.style.boxShadow = 'none';
+
+
+    card3.style.width = '7rem';
+    card3.style.height = '6rem';
+    card3.style.border = '1px solid #ccc';
+    card3.style.backgroundColor = '#F1F5FF';
+    card3.style.boxShadow = 'none';
+
+    img.setAttribute('height', '75');
+    img.setAttribute('width', '75');
+
+    img1.setAttribute('height', '75');
+    img1.setAttribute('width', '75');
+
+    img2.setAttribute('height', '55');
+    img2.setAttribute('width', '55');
+    img2.style.marginTop = '-15px';
+
+    img3.setAttribute('height', '55');
+    img3.setAttribute('width', '55');
+    img3.style.marginTop = '-15px';
+    
+    const btn = document.querySelector('a[href="tel:09278381840"]');
+    const icon = btn.querySelector('i');
+    btn.style.height = '30px';
+    btn.style.width = '118px';
+    btn.style.fontSize = '9px';
+    icon.style.fontSize = '8px';
+
+    const btn1 = document.querySelector('a[href="sms:09208381840&body=ENTER_MESSAGE_HERE"]');
+    const icon1 = btn.querySelector('i');
+    btn1.style.height = '30px';
+    btn1.style.width = '118px';
+    btn1.style.fontSize = '9px';
+    btn1.style.marginTop = '-20px';
+    icon1.style.fontSize = '6px';
+
+    const div = document.getElementById('btnemer');
+    div.style.textAlign = 'center';
+    div.style.justifyContent = 'center';
+    div.style.alignItems = 'center';
+    div.style.marginBottom = '-45px';
+    div.style.marginTop = '-10px';
+
+  } else {
+
+  
+    card.style.width = '9rem';
+    card.style.height = '8rem';
+    card.style.border = '1px solid #ccc';
+    card.style.backgroundColor = '#F1F5FF';
+    card.style.boxShadow = 'none';
+
+
+
+ 
+    card1.style.width = '9rem';
+    card1.style.height = '8rem';
+    card1.style.border = '1px solid #ccc';
+    card1.style.backgroundColor = '#F1F5FF';
+    card1.style.boxShadow = 'none';
+    
+      
+    card2.style.width = '9rem';
+    card2.style.height = '8rem';
+    card2.style.border = '1px solid #ccc';
+    card2.style.backgroundColor = '#F1F5FF';
+    card2.style.boxShadow = 'none';
+     
+    card3.style.width = '9rem';
+    card3.style.height = '8rem';
+    card3.style.border = '1px solid #ccc';
+    card3.style.backgroundColor = '#F1F5FF';
+    card3.style.boxShadow = 'none';
+
+
+    img.setAttribute('height', '110');
+    img.setAttribute('width', '110');
+
+    img1.setAttribute('height', '110');
+    img1.setAttribute('width', '110');
+
+    
+    img2.setAttribute('height', '80');
+    img2.setAttribute('width', '80');
+    img2.style.marginTop = '0px';
+
+    img3.setAttribute('height', '80');
+    img3.setAttribute('width', '80');
+    img3.style.marginTop = '0px';
+    
+
+
+    const btnnew = document.querySelector('a[href="tel:09278381840"]');
+    btnnew.setAttribute('class', 'btn text-white');
+    btnnew.setAttribute('style', 'background-color: #ee3737; margin-right:10px;');
+    const iconnew = btnnew.querySelector('i');
+    iconnew.style.fontSize ='12px';
+    iconnew.setAttribute('class', 'fas fa-phone me-2');
+
+
+    const btnnew1 = document.querySelector('a[href="sms:09208381840&body=ENTER_MESSAGE_HERE"]');
+    btnnew1.setAttribute('class', 'btn text-white');
+    btnnew1.setAttribute('style', 'background-color: #55acee; margin-right:10px;');
+
+    const iconnew1 = btnnew1.querySelector('i');
+    iconnew1.style.fontSize ='12px';
+    iconnew1.setAttribute('class', 'fas fa-comment me-2');
+
+
+    const div = document.getElementById('btnemer');
+    div.style.textAlign = 'center';
+    div.style.justifyContent = 'center';
+    div.style.alignItems = 'center';
+    div.style.marginBottom = '-45px';
+    div.style.marginTop = '0px';
+
+    // Screen size is not iPhone SE, update UI accordingly
+  }
+}
+
+var mediaQuery = window.matchMedia('(max-device-width: 400px) and (max-device-height: 800px) and (orientation: portrait)');
+checkScreenSize(mediaQuery);
+mediaQuery.addListener(checkScreenSize);
+
+  </script>  
+<script>
+
+    var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    const emails = JSON.parse(sessionStorage.getItem('emaillog'));
+   var idowner;
+  var database = firebase.database();
+  var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+  myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+ 
+    var firstname = childSnapshot.val().firstName;
+    var lastname = childSnapshot.val().lastName;
+    idowner = childSnapshot.val().ownerid
+
+
+
+  });
+
+var notifRefer = database.ref('Notifications').orderByChild('petowner_id').equalTo(idowner).limitToLast(1);
+notifRefer.on('child_added', function(snapshot) {
+  // Handle the new notification data here
+
+  var newNotification = snapshot.val();
+  var notificationTime = new Date(newNotification.timestamp); // Convert timestamp to Date object
+  var notificationTimeStr = notificationTime.toLocaleString(); // Convert Date object to human-readable string
+  var notifid = newNotification.notifid;
+  var stat = newNotification.status;
+
+
+  if(stat == "sent"){
+    var message = newNotification.notif;
+    toastr.options = {
+  "positionClass": "toast-top-center", 
+  "preventDuplicates": true, 
+  "timeOut": "2000", 
+  "toastClass": "custom-toast",
+  "fontSize": "8pt",
+  "fontFamily": "Segoe UI, Arial, sans-serif"
+    };
+    toastr.success(message,"Notification");
+    var newStat = {
+              status: "received",
+            };
+    database.ref('Notifications/' + notifid).update(newStat); 
+
+  }else{
+   
+  }
+  // Show the new notification and its timestamp using toastr
+  });
+
+
+  var count = 0;
+  
+  var counNotif = database.ref('Notifications').orderByChild('petowner_id').equalTo(idowner);
+  counNotif.on('child_added', function(childSnapshot) {
+    var status = childSnapshot.val().isOpen;
+    if(status === "No") {
+      var countElement = document.getElementById("notification-count");
+      count++;
+      countElement.style.backgroundColor = "#ff0000";
+      countElement.style.visibility = "visible";
+      countElement.textContent = count.toString();
+    }
+  });
+/* END OF NOTIFICATION */
+
+/* CHAT NOTIFICATION */
+var chatnotifRefer = database.ref('ChatNotif').orderByChild('ownerid').equalTo(idowner).limitToLast(1);
+chatnotifRefer.on('child_added', function(snapshot) {
+  // Handle the new notification data here
+
+  var chatnewNotification = snapshot.val();
+  var chatnotificationTime = new Date(chatnewNotification.timestamp); // Convert timestamp to Date object
+  var chatnotificationTimeStr = chatnotificationTime.toLocaleString(); // Convert Date object to human-readable string
+  var chatnotifid = chatnewNotification.cnotif;
+  var chatstat = chatnewNotification.status;
+
+
+  if(chatstat == "sent"){
+    var chatmessage = chatnewNotification.message;
+    toastr.options = {
+  "positionClass": "toast-top-center", 
+  "preventDuplicates": true, 
+  "timeOut": "2000", 
+  "toastClass": "custom-toast",
+  "fontSize": "8pt",
+  "fontFamily": "Segoe UI, Arial, sans-serif"
+    };
+    toastr.info(chatmessage,"Message");
+    var chatnewStat = {
+              status: "received",
+            };
+    database.ref('ChatNotif/' + chatnotifid).update(chatnewStat); 
+
+  }else{
+   
+  }
+  // Show the new notification and its timestamp using toastr
+  });
+  var chatcount = 0;
+  
+  var counNotifchat = database.ref('ChatNotif').orderByChild('ownerid').equalTo(idowner);
+  counNotifchat.on('child_added', function(childSnapshot) {
+    var chatstatus = childSnapshot.val().isOpen;
+    if(chatstatus === "No") {
+      var countElementchat = document.getElementById("chatnotification-count");
+      chatcount++;
+      countElementchat.style.backgroundColor = "#ff0000";
+      countElementchat.style.visibility = "visible";
+      countElementchat.textContent = chatcount.toString();
+    }
+  });
+/* END OF CHAT NOTIFICATION */
+});
+
+
+async function isLoggedIn() {
+  const emailss = JSON.parse(sessionStorage.getItem('emaillog')); 
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emailss);
+
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+document.body.classList.add('overlay');
+document.getElementById('idcon').classList.add('overlay');
+document.getElementById('idnav').classList.add('overlay');
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+   // window.location.replace("login/requirelogin.html");
+    
+    
+  }else{
+    document.body.classList.remove('overlay');
+    document.getElementById('idcon').classList.remove('overlay');
+    document.getElementById('idnav').classList.remove('overlay');
+  }
+};
+
+</script>
+
+<script>
+$('#logoutUser').on('click', function() {
+  sessionStorage.removeItem('emaillog');
+  localStorage.removeItem('emaillog');
+  window.location.replace("login/index.html");
+    
+}); 
+
+$('#testbtn').on('click', function() {  
+  
+  window.location.replace("setsymptom.html");
+}); 
+</script>
+<script>
+  const callButton = document.querySelector('a[href^="tel:"]');
+
+  callButton.addEventListener('click', function(e) {
+    e.preventDefault();
+    const phoneNumber = callButton.getAttribute('href').replace('tel:', '');
+    window.location.href = `tel:${phoneNumber}`;
+  });
+</script>
+  </body>
+</html>

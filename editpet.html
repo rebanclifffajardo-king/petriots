@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+  </head>
+  
+  <body>
+   <div class="container"></div>
+      
+    <div style="background-color: #92D1C3;height:300px;z-index: 1; ">
+    
+      <div style="float: left; margin-left: 28px; margin-top: 35px">
+        <a href="#" id="returnpet"> 
+        <i class="fas fa-angle-left" style="color: white;"></i>
+      </a>
+      </div>
+
+
+
+      <div style="margin-left: 60px; margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif;">
+          <p style="font-size: medium; text-align: center; color: white; margin-top: 0; margin-bottom: 0; padding-top: 35px;"></p>
+        </div> 
+               
+        <div style="display:flex; flex-direction:column; align-items:center;font-family: Segoe UI, Arial, sans-serif;position: relative;  margin-right: 70px;">
+          <p class="card-text small" style="margin-left: 60px; padding-top: 1px; margin-top: 0; margin-bottom: 0; position: relative;">
+            <img class="rounded-circle shimmerBG media" src="img/user.png" height="145" width="145" style="border: 2px solid white; object-fit: cover;" id="petprof">
+            <span style="position: absolute; bottom: 10px; right: 30px; transform: translate(50%, 50%); color: white; font-size: 20px;">
+              <label for="uploadpet" style="cursor: pointer;  display: inline-block;
+              width: 35px;
+              height: 35px;
+              border-radius: 50%;
+              background-color: #31AF91;
+              text-align: center;
+              line-height: 35px;">
+                <i class="fas fa-camera-retro"></i>
+              </label>
+              <input type="file" id="uploadpet" style="display: none;" accept=".jpg, .jpeg, .png">
+            </span>
+          </p>
+          <p class="card-text small" style="padding-top: 1px; font-size: 20px; font-weight: 600;" id="petname"></p>
+        </div>
+        
+        
+      <!-- Navbar -->
+
+      <!-- Content -->
+      <div class="container" style="align-items: center; justify-content: center;text-align: center; margin-top: 10px;  overflow: hidden;">
+
+  
+                <div class="card" style="justify-content: space-around;">
+                  <!-- Content inside Appointment -->
+                  <div class="card-body">
+                    <!-- Choices inside Appointment -->
+                    <div class="row row-cols-1 row-cols-lg-1 g-3">
+                      <!-- Vet visit -->
+                      <div class="col">
+                        <form>
+                          <div class="form-outline mb-3"  style="visibility: hidden; position: absolute;">
+                            <input type="text" id="pet-id" class="form-control" readonly/>
+                          </div>
+                            <!-- Name input -->
+                            <div class="form-outline mb-3">
+                              <input type="text" id="pet-name" class="form-control" />
+                              <label class="form-label" for="pet-name">Pet Name</label>
+                            </div>
+
+                            <div class="form-group" style="display: flex; margin-bottom: 14px;">
+                              <label for="country-floating" style="margin-right: 15px;">
+                                  Gender: 
+                              </label>
+                              <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="gender" id="inlineMale" value="Male" />
+                                  <label class="form-check-label" for="inlineMale">Male</label>
+                                </div>
+                                
+                                <div class="form-check form-check-inline">
+                                  <input class="form-check-input" type="radio" name="gender" id="inlineFemale" value="Female" />
+                                  <label class="form-check-label" for="inlineFemale">Female</label>
+                                </div>
+                                
+                          </div>
+
+                            <!-- Contact number input -->
+                            <div class="form-group" style=" margin-bottom: 14px;">
+                              <label class="form-label" for="bday" style="float: left;">Date of Birth</label>
+                              <input placeholder="Select date" type="date" id="bday" class="form-control" style="background-color: #F1F5FF;">
+                            </div>
+                          
+                            <!-- Email input -->
+                      
+                            <div class="form-group" style="display: flex; margin-bottom: 14px;">
+                                    <label for="country-floating" style="margin-right: 15px;">
+                                        Spayed/Neutured: 
+                                    </label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="petstatus" id="inlineRadio1" value="Yes" />
+                                        <label class="form-check-label" for="inlineRadio1">Yes</label>
+                                      </div>
+                                      
+                                      <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="petstatus" id="inlineRadio2" value="No" />
+                                        <label class="form-check-label" for="inlineRadio2">No</label>
+                                      </div>
+                            </div>
+                            <!-- Message input -->
+                            <div class="form-outline mb-3">
+                              <input type="text" id="weight" class="form-control"  />
+                              <label class="form-label" for="weight">Weight(kg)</label>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 17px;">
+                                  <select class="choices form-select" style="background-color: #F1F5FF;"  id="petbreed">
+                                      <option value="">--- Choose a pet breed---</option>
+                                      <optgroup label="Cat">
+                                          
+                                          <option value="Persian cat">Persian cat</option>
+                                          <option value="Siamese cat">Siamese cat</option>
+                                          <option value="British Shorthair">British Shorthair</option>
+                                          <option value="American Shorthair">American Shorthair</option>
+                                          <option value="Himalayan cat">Himalayan cat</option>
+                                          <option value="Russian Blue">Russian Blue</option>
+                                          <option value="American Curl">American Curl</option>
+                                          <option value="Exotic Shorthair">Exotic Shorthair</option>
+                                          <option value="Other-Cat">Other</option>
+                                      </optgroup>
+                                      <optgroup label="Dog">
+                                          <option value="Aspin">Aspin
+                                          </option>
+                                          <option value="Shih-Tzu">Shih-Tzu
+                                          </option>
+                                          <option value="Pug">Pug</option>
+                                          <option value="Pomeranian">Pomeranian</option>
+                                          <option value="Siberian Husky">Siberian Husky
+                                          </option>
+                                          <option value="Beagle">Beagle
+                                          </option>
+                                          <option value="Labrador Retriever">Labrador Retriever
+                                          </option>
+                                          <option value="Chihuahua">Chihuahua
+                                          </option>
+                                          <option value="Chow Chow">Chow Chow
+                                          </option>
+                                          <option value="German Shepherd">German Shepherd
+                                          </option>
+                                          <option value="Poodle">Poodle
+                                          </option>
+                                          <option value="Other-Dog">Other
+                                          </option>
+                                      </optgroup>
+                                  </select>
+                              
+                          </div>
+                          
+                            <!-- Submit button -->
+                            <button type="button" class="btn btn-primary btn-block" style="background-color: #92D1C3; box-shadow: none;" id="btnsavepet">Save</button>
+                            <button type="button" class="btn btn-secondary btn-block">Cancel</button>
+                          </form>
+                      </div>
+                      <!-- Vet visit -->
+
+                      
+                    </div>
+                    <!-- Choices inside Appointment -->
+                  </div>
+                  <!-- Content inside Appointment -->
+                </div>
+            
+          <!-- Right Card -->
+
+        </div>
+        <!-- Grid/Column -->
+      </div>
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-storage.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+  </body>
+</html>
+
+<script>
+  var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+          authDomain: "petriots-9ae02.firebaseapp.com",
+          databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+          projectId: "petriots-9ae02",
+          storageBucket: "petriots-9ae02.appspot.com",
+          messagingSenderId: "728168171570",
+          appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+          measurementId: "G-GVBQPKNDJ1"
+  };
+  
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  var petid ;
+  var database = firebase.database();
+    var storage = firebase.storage();
+  const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+  let originalValueitem;
+
+  async function isLoggedIn() {
+    var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+    const snapshot = await myRefes.once('value');
+    if (snapshot.exists()) {
+      // Access the first child node of the snapshot
+      var petOwnerData = snapshot.val()[Object.keys(snapshot.val())[0]];
+      var id = petOwnerData.ownerid; 
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var idpet = urlParams.get("petid");
+
+      var petsRef = database.ref('Pets').orderByChild('petid').equalTo(idpet);
+      const snapshotpet = await petsRef.once('value');
+      
+           if (snapshotpet.exists()) {
+      // Access the first child node of the snapshot
+              var petData = snapshotpet.val()[Object.keys(snapshotpet.val())[0]];
+              petid = petData.petid;
+              var petname = petData.pname;
+              var gender = petData.gender;
+              var bday = petData.bday;
+              var weight = petData.weight;
+              var status = petData.status;
+              var breed = petData.breed;
+              var photoUrl = petData.photoUrl;
+
+
+              document.getElementById("pet-id").value = petid;
+              
+              document.getElementById("pet-name").classList.add("active")
+              document.getElementById("pet-name").value = petname;
+
+              document.getElementById("bday").value = bday;
+             
+              document.getElementById("weight").classList.add("active")
+              document.getElementById("weight").value = weight;
+            
+              
+              document.getElementById("petbreed").value = breed;
+       
+              if (gender === 'Male') {
+                document.getElementById('inlineMale').checked = true;
+              } else if (gender === 'Female') {
+                document.getElementById('inlineFemale').checked = true;
+              }
+
+              if (status === 'Yes') {
+                document.getElementById('inlineRadio1').checked = true;
+              } else if (status === 'No') {
+                document.getElementById('inlineRadio2').checked = true;
+              }
+
+
+              if(photoUrl === undefined){
+                document.getElementById("petprof").src = "img/user.png";
+              }else{
+              
+                document.getElementById("petprof").src = photoUrl;
+              }
+              originalValueitem = $('#pet-name').val();  
+              
+            }
+      return true;
+    } else {
+      return false;
+    }
+  }
+  window.onload = async function() {
+    if (!await isLoggedIn()) {
+   
+      window.location.replace("login/requirelogin.html");
+       
+    }else{
+    
+    
+    }
+  };
+
+  $('#returnpet').on('click', function() {
+  var url = 'petprofile.html?petid=' + encodeURIComponent(petid);
+  window.location.replace(url);
+});
+
+var ownerProfImg = document.getElementById("petprof");
+var uploadOwnerInput = document.getElementById("uploadpet");
+
+uploadOwnerInput.addEventListener("change", function() {
+  var file = this.files[0];
+  var reader = new FileReader();
+  reader.addEventListener("load", function() {
+    ownerProfImg.setAttribute("src", reader.result);
+    ownerProfImg.style.objectFit="cover";
+  });
+  reader.readAsDataURL(file);
+});
+var idpetowner;
+
+firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+    // User is signed in.
+    idpetowner = user.uid;
+  } else {
+    // No user is signed in.
+   console.log("No user is signed in.");
+  }
+  $('#btnsavepet').on('click', function() {
+    
+
+    var petid = $("#pet-id").val();
+    var namepet = $("#pet-name").val();
+    var gender = $('input[name=gender]:checked').val();
+    var bday = $("#bday").val();
+    var weight = $("#weight").val();
+    var breed = $("#petbreed").val();
+    var stat = $('input[name=petstatus]:checked').val();
+    var photoFile = document.getElementById("uploadpet").files[0];
+    if(photoFile === undefined){
+        var newPetsr = {
+            pname: namepet,
+            gender: gender,
+            bday: bday,
+            weight:weight,
+            status:stat,
+            breed:breed,
+          };  
+          //alert(originalValueitem)
+          var myRef = database.ref('Appointments').orderByChild('pet_name').equalTo(originalValueitem);         
+            myRef.once('value').then(function(snapshot) {             
+              if (snapshot.exists() && snapshot.numChildren() > 0) {
+              
+                snapshot.forEach(function(childSnapshot) {
+                  var aptid = childSnapshot.val().apt_id;
+                  
+                  var newApt = {
+                    pet_name: namepet,
+                  };
+                  database.ref('Appointments/' + aptid).update(newApt);  
+                  database.ref('Pets/' + petid).update(newPetsr);  
+                window.location.replace("successeditpet.html");
+                });
+              } else {
+                // Handle the case where the snapshot doesn't exist or has no children
+               alert("No matching appointments found.");
+                database.ref('Pets/' + petid).update(newPetsr);  
+                window.location.replace("successeditpet.html");
+                // Show an error message to the user or redirect them to a different page
+              }
+            }).catch(function(error) {
+                alert("Error:", error);
+                // Handle the error here
+              });
+            
+            var mySymp = database.ref('Analytics').orderByChild('nop').equalTo(originalValueitem);
+
+               mySymp.once('value').then(function(snapshotsymp) {
+                    if (snapshotsymp.exists() && snapshotsymp.numChildren() > 0) {
+                      snapshotsymp.forEach(function(childSnapshot) {
+                        var sympid = childSnapshot.val().id;                    
+                        var newSymp = {
+                          nop: namepet,
+                        };
+                        database.ref('Analytics/' + sympid).update(newSymp);  
+                        database.ref('Pets/' + petid).update(newPetsr);  
+                        window.location.replace("successeditpet.html");
+                      });
+                    } else {
+                      // Handle the case where the snapshot doesn't exist or has no children
+                     // console.log("No matching appointments found.");
+                      database.ref('Pets/' + petid).update(newPetsr);  
+                      window.location.replace("successeditpet.html");
+                      // Show an error message to the user or redirect them to a different page
+                    }
+                  });
+      }
+    if (user) {
+      if(photoFile === undefined){
+        var newPetsr = {
+            pname: namepet,
+            gender: gender,
+            bday: bday,
+            weight:weight,
+            status:stat,
+            breed:breed,
+          };  
+          //alert(originalValueitem)
+          var myRef = database.ref('Appointments').orderByChild('pet_name').equalTo(originalValueitem);         
+            myRef.once('value').then(function(snapshot) {             
+              if (snapshot.exists() && snapshot.numChildren() > 0) {
+              
+                snapshot.forEach(function(childSnapshot) {
+                  var aptid = childSnapshot.val().apt_id;
+                  
+                  var newApt = {
+                    pet_name: namepet,
+                  };
+                  database.ref('Appointments/' + aptid).update(newApt);  
+                  database.ref('Pets/' + petid).update(newPetsr);  
+                window.location.replace("successeditpet.html");
+                });
+              } else {
+                // Handle the case where the snapshot doesn't exist or has no children
+               alert("No matching appointments found.");
+                database.ref('Pets/' + petid).update(newPetsr);  
+                window.location.replace("successeditpet.html");
+                // Show an error message to the user or redirect them to a different page
+              }
+            }).catch(function(error) {
+                alert("Error:", error);
+                // Handle the error here
+              });
+            
+            var mySymp = database.ref('Analytics').orderByChild('nop').equalTo(originalValueitem);
+
+               mySymp.once('value').then(function(snapshotsymp) {
+                    if (snapshotsymp.exists() && snapshotsymp.numChildren() > 0) {
+                      snapshotsymp.forEach(function(childSnapshot) {
+                        var sympid = childSnapshot.val().id;                    
+                        var newSymp = {
+                          nop: namepet,
+                        };
+                        database.ref('Analytics/' + sympid).update(newSymp);  
+                        database.ref('Pets/' + petid).update(newPetsr);  
+                        window.location.replace("successeditpet.html");
+                      });
+                    } else {
+                      // Handle the case where the snapshot doesn't exist or has no children
+                     // console.log("No matching appointments found.");
+                      database.ref('Pets/' + petid).update(newPetsr);  
+                      window.location.replace("successeditpet.html");
+                      // Show an error message to the user or redirect them to a different page
+                    }
+                  });
+      }else{
+
+      var storageRef = firebase.storage().ref();
+      var photoRef = storageRef.child("pet-photos/" + user.uid + "/" + photoFile.name);
+      photoRef.put(photoFile).then(function(snapshot) {
+        // Get the download URL for the photo and store it in the Realtime Database along with the pet information
+        photoRef.getDownloadURL().then(function(photoUrl) {
+          var newPet = {
+            pname: namepet,
+            gender: gender,
+            bday: bday,
+            weight:weight,
+            status:stat,
+            breed:breed,
+            photoUrl: photoUrl
+          };  
+           
+          var myRef = database.ref('Appointments').orderByChild('pet_name').equalTo(originalValueitem);
+
+            myRef.once('value').then(function(snapshot) {
+              if (snapshot.exists() && snapshot.numChildren() > 0) {
+                snapshot.forEach(function(childSnapshot) {
+                  var aptid = childSnapshot.val().apt_id;
+                  
+                  var newApt = {
+                    pet_name: namepet,
+                  };
+                  database.ref('Appointments/' + aptid).update(newApt);  
+                  database.ref('Pets/' + petid).update(newPet);  
+                window.location.replace("successeditpet.html");
+                });
+              } else {
+                // Handle the case where the snapshot doesn't exist or has no children
+                console.log("No matching appointments found.");
+                database.ref('Pets/' + petid).update(newPet);  
+                window.location.replace("successeditpet.html");
+                // Show an error message to the user or redirect them to a different page
+              }
+              });
+              var mySymp = database.ref('Analytics').orderByChild('nop').equalTo(originalValueitem);
+
+            mySymp.once('value').then(function(snapshotsymp) {
+                if (snapshotsymp.exists() && snapshotsymp.numChildren() > 0) {
+                  snapshotsymp.forEach(function(childSnapshot) {
+                    var sympid = childSnapshot.val().id;                    
+                    var newSymp = {
+                      nop: namepet,
+                      urlphoto:photoUrl,
+                    };
+                    database.ref('Analytics/' + sympid).update(newSymp);  
+                    database.ref('Pets/' + petid).update(newPetsr);  
+                    window.location.replace("successeditpet.html");
+                  });
+                } else {
+                  // Handle the case where the snapshot doesn't exist or has no children
+                  // console.log("No matching appointments found.");
+                  database.ref('Pets/' + petid).update(newPetsr);  
+                  window.location.replace("successeditpet.html");
+                  // Show an error message to the user or redirect them to a different page
+                }
+              });
+
+          // Show a success message and reset the for
+         // database.ref('Pets/' + petid).update(newPet); 
+          //window.location.replace("/PETRIOTS/successeditpet.html");
+        });
+      }).catch(function(error) {
+        // Handle errors here
+        console.log(error);
+      });
+
+      }
+    }else{
+
+    }
+    
+  });
+});
+  </script>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+  </head>
+  
+  <body>
+   
+      
+    <div style="background-color: #92D1C3;height:300px;z-index: 1; ">
+    
+      <div style="float: left; margin-left: 28px; margin-top: 35px">
+        <a href="index.html"> 
+        <i class="fas fa-angle-left" style="color: white;"></i>
+      </a>
+      </div>
+
+
+
+      <div style="margin-left: 60px; margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif;">
+          <p style="font-size: medium; text-align: center; color: white; margin-top: 0; margin-bottom: 0; padding-top: 35px;"></p>
+        </div> 
+               
+        <div style="display:flex; flex-direction:column; align-items:center;font-family: Segoe UI, Arial, sans-serif;position: relative;  margin-right: 70px;">
+          <p class="card-text small" style="margin-left: 60px; padding-top: 1px; margin-top: 0; margin-bottom: 0; position: relative;">
+            <img class="rounded-circle shimmerBG media" id="ownerpic" src="img/user.png" height="145" width="145" style="border: 2px solid white; object-fit: cover;" id="petprof">
+          </p>
+          <p class="card-text small" style="padding-top: 1px; font-size: 20px; font-weight: 600;" id="petname"></p>
+        </div>
+        
+        
+      <!-- Navbar -->
+
+      <!-- Content -->
+      <div class="container" style="align-items: center; justify-content: center;text-align: center; margin-top: 10px;">
+
+  
+                <div class="card" style="justify-content: space-around;">
+                  <!-- Content inside Appointment -->
+                  <div class="card-body">
+                    <!-- Choices inside Appointment -->
+                    <div class="row row-cols-1 row-cols-lg-1 g-3">
+                      <!-- Vet visit -->
+                      <div class="col">
+                        <form>
+                            <!-- Name input -->
+                            <div class="form-outline mb-3">
+                              <input type="text" id="firstname" class="form-control"  readonly/>
+                              <label class="form-label" for="firstname">First Name</label>
+                            </div>
+
+                            <div class="form-outline mb-3">
+                                <input type="text" id="lastname" class="form-control"  readonly/>
+                                <label class="form-label" for="lastname">Last Name</label>
+                            </div>
+
+                            <!-- Contact number input -->
+                            <div class="form-outline mb-3">
+                                <input type="tel" id="phonenum" class="form-control" readonly />
+                                <label class="form-label" for="phonenum">Contact</label>
+                              </div>
+                          
+                            <!-- Email input -->
+                            <div class="form-outline mb-3">
+                              <input type="email" id="email" class="form-control" readonly/>
+                              <label class="form-label" for="email">Email</label>
+                            </div>
+                          
+                            <!-- Message input -->
+                            <div class="form-outline mb-3">
+                              <textarea class="form-control" id="address" rows="3" readonly></textarea>
+                              <label class="form-label" for="address">Address</label>
+                            </div>
+                          
+                            <!-- Submit button -->
+                            <button type="button" class="btn btn-primary btn-block" style="background-color: #92D1C3; box-shadow: none;" id="btnedit">Edit</button>
+                            <button type="button" class="btn btn-secondary btn-block" style="visibility: hidden;">Cancel</button>
+                          </form>
+                      </div>
+                      <!-- Vet visit -->
+
+                      
+                    </div>
+                    <!-- Choices inside Appointment -->
+                  </div>
+                  <!-- Content inside Appointment -->
+                </div>
+            
+          <!-- Right Card -->
+
+        </div>
+        <!-- Grid/Column -->
+      </div>
+      <!-- Content -->
+      
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+  </body>
+</html>
+
+<script>
+
+  var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+          authDomain: "petriots-9ae02.firebaseapp.com",
+          databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+          projectId: "petriots-9ae02",
+          storageBucket: "petriots-9ae02.appspot.com",
+          messagingSenderId: "728168171570",
+          appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+          measurementId: "G-GVBQPKNDJ1"
+  };
+  
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  
+  var database = firebase.database();
+  const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+  
+  async function isLoggedIn() {
+    var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+  
+    const snapshot = await myRefes.once('value');
+   
+    if (snapshot.exists()) {
+      // Access the first child node of the snapshot
+      var petOwnerData = snapshot.val()[Object.keys(snapshot.val())[0]];
+      var firstName = petOwnerData.firstName;
+      var lastName = petOwnerData.lastName;
+      var email = petOwnerData.email;
+      var phone = petOwnerData.pnum;
+      var address = petOwnerData.address;
+      var photourl = petOwnerData.photoUrl;
+  
+      document.getElementById("firstname").classList.add("active")
+      document.getElementById("firstname").value = firstName;
+
+      document.getElementById("lastname").classList.add("active")
+      document.getElementById("lastname").value = lastName;
+      
+      document.getElementById("phonenum").value = phone;
+      document.getElementById("phonenum").classList.add("active")
+      
+      document.getElementById("email").classList.add("active")
+      document.getElementById("email").value = email;
+     
+      if(address === undefined){
+        document.getElementById("address").classList.add("active");
+      document.getElementById("address").value = "Address not set";
+      }else{
+        document.getElementById("address").classList.add("active");
+        document.getElementById("address").value = address;
+      }
+      
+
+
+      if(photourl === undefined){
+        document.getElementById("ownerpic").src = "img/user.png";
+      }else{
+       
+        document.getElementById("ownerpic").src = photourl;
+      }
+      
+
+      return true;
+    } else {
+      return false;
+    }
+  }
+  window.onload = async function() {
+    if (!await isLoggedIn()) {
+   
+      window.location.replace("login/requirelogin.html");
+       
+    }else{
+    
+    
+    }
+  };
+  
+  $('#btnedit').on('click', function() {
+
+    window.location.replace("edit-profile.html");
+  });
+  </script>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script
+            src="https://kit.fontawesome.com/64d58efce2.js"
+            crossorigin="anonymous"
+        ></script>
+        <title>Sign In & Sign Up Form</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    </head>
+    <body >
+        <div class="container">
+            <div class="forms-container">
+                <div class="signin-signup ">  <div class="loader"></div>
+                  <div class="loader"></div>
+                    <form action="" class="sign-in-form" style="margin-top: 190px;">
+                        <h2 class="title">Sign in</h2>
+                        <div class="input-field">
+                            <i class="fas fa-user"></i>
+                            <input type="email" id="emaillog" placeholder="Email">
+                        </div>
+
+                        <div class="input-field" >
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id ="passwordlog" placeholder="Password">
+                        </div>
+
+                        <button type="button" class="button" id="btnlogin" onclick="this.classList.toggle('button--loading')">
+                          <span class="button__text">Login</span>
+
+                         </button>
+
+                        <p class="social-text">Or Sign in with Social Platforms</p>
+                        <div class="social-media">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>           
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-google"></i>
+                            </a>   
+                        </div>
+                    </form>
+                   
+                    <form action="" class="sign-up-form" style="margin-bottom: 290px;">
+                        <h2 class="title" style="font-family: Segoe UI, Arial, sans-serif;font-weight: 400; font-size: 25px;">Create Account</h2>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 7px;">
+                          <div class="input-fields" style="flex: 1; border-radius: 5px; margin: 0; padding: 0; margin-right: 10px; width: 159px;">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstname" placeholder="First Name">
+                          </div>
+                          <div class="input-fields" style="flex: 1; border-radius: 5px; margin: 0; padding: 0; width: 159px;">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastname" placeholder="Last Name">
+                          </div>
+                        </div>
+                        <div class="input-field" style="border-radius: 5px;">
+                          <i class="bi bi-gender-ambiguous"></i>
+                          <select id="sex" style="background-color: #f0f0f0; border: none;  height: 40px; line-height: 45px; font-family: Poppins, sans-serif;  color: #aaa;
+                          font-weight: 400;">
+                            <option value="" disabled selected>Sex</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                      </div>
+                      <div class="input-field" style="border-radius: 5px;">
+                        <span>+63</span>  
+                        <input type="text" id="pnum" placeholder="Phone number" pattern="^9[0-9]{9}$" onkeypress="return event.charCode >= 48 && event.charCode <= 57" maxlength="10">
+                      </div>
+                        <div class="input-field" style="border-radius: 5px;">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id = "email" placeholder="Email">
+                        </div>
+                        <div class="input-field" style="border-radius: 5px; font-weight: 200;">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id = "password" placeholder="Password">
+                        </div>
+                          <div class="input-field" style="border-radius: 5px;">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="cpassword" placeholder="Confirm Password">
+                        </div>
+                      <div>
+                        <a style="font-size: 11px; font-weight: 200;">By registering, you confirm that you accept our</a>
+                        <a href="#" style="font-size: 11px; font-weight: 200;">Terms of Use and Privacy Policy</a>                  
+                     </div>
+            
+                
+                        <button type="button" class="button" id="btnregis" onclick="this.classList.toggle('button--loading')">
+                          <span class="button__text">Sign up</span>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panels-container">
+                <div class="panel left-panel">
+                    <div class="content">
+                        <h3>New here?</h3>
+                        <p>Enter you personal details and be part of petriots!</p>
+                        <button class="btn transparent" id="sign-up-btn">Sign up</button>
+                    </div>
+
+                    <img src="img/welcomecats-green.svg" class="image" alt="">
+                </div>
+
+                <div class="panel right-panel">
+                    <div class="content">
+                        <h3>One of us?</h3>
+                        <p>To keep connected with us please login with you personal info</p>
+                        <button class="btn transparent" id="sign-in-btn">Sign in</button>
+                    </div>
+
+                    <img src="img/friends-green.svg" class="image" alt="">
+                </div>  
+            </div>
+        </div>
+
+        <script src="app.js"></script>
+
+
+
+    </body>
+</html>
+
+<style>
+
+
+.input-fields {
+  max-width: 380px;
+  width: 100%;
+  background-color: #f0f0f0;
+  margin: 10px 0;
+  height: 40px  !important;
+  border-radius: 5px;
+  grid-template-columns: 15% 85%;
+  padding: 0 0.4rem;
+  display: grid;
+  position: relative;
+}
+
+.input-fields i {
+  text-align: center;
+  line-height: 45px;
+  color: #acacac;
+  transition: 0.5s;
+  font-size: 13px;
+}
+
+.input-fields input {
+  background: none;
+  outline: none;
+  border: none;
+  line-height: 0.3;
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+  
+}
+
+.input-fields input::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+
+</style>
+<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+
+<script>
+
+$(document).ready(function(){
+
+    var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+let uids;
+
+    $('#btnregis').on('click', function(){
+      var pnum = "0" + $("#pnum").val();
+    var email = $("#email").val();
+    var password = $("#password").val();
+    var firstname = $("#firstname").val();
+    var lastname = $("#lastname").val();
+    var sex = $("#sex").val();
+    var petownerid = $("#petownerid").val();
+    var cpassword = $("#cpassword").val();
+    var name = $("#firstname").val()+ " " + $("#lastname").val();
+    var isPetOwner = true;
+
+if(password != cpassword){
+    alert("Password doesnt match");
+}else{
+firebase.auth().createUserWithEmailAndPassword(email, password)
+   .then(function() {
+    user = firebase.auth().currentUser;
+    uids = user.uid;
+    
+    var idPet = firebase.database().ref('PetOwners').push();
+
+// Get the unique ID generated by push()
+        var petownId = "POR" + idPet.key;
+        var ref = firebase.database().ref("PetOwners/" + petownId);
+        var data = {
+          
+        
+        "isPetOwner": isPetOwner,
+        "email": email,
+        "firstName": firstname,
+        "lastName":  lastname,
+        "sex":  sex,
+        "pnum":  pnum,
+        "ownerid":  petownId,
+        "uid":  uids
+        };
+
+        ref.set(data)
+        .then(function() {
+          window.location.replace("success.html");
+        })
+        .catch(function(error) {
+            alert("Error saving data: ", error);
+        });
+
+
+    user.updateProfile({
+    displayName: name,
+    }).then(function() {
+      // Replace the {userName} placeholder in the email message with the actual name of the user
+      user.sendEmailVerification({
+      
+      }).then(function() {
+        $("#firstname").val("");
+        $("#lastname").val("");
+        $("#email").val("");
+        $("#password").val("");
+        $("#cpassword").val("");
+        $("#sex").val("");
+        $("#pnum").val("");    
+      }).catch(function(error) {
+        alert(error.message , "1");
+      });
+    }).catch(function(error ) {
+      alert(error.message , "2");
+    });
+  }).catch(function(error) {
+    alert(error.message , "3");
+  });
+
+      } 
+  });
+ 
+  $('#btnlogin').on('click', function(){
+  var emaillog = $("#emaillog").val();
+  var passwordlog = $("#passwordlog").val();
+
+  alert(emaillog)
+  firebase.auth().signInWithEmailAndPassword(emaillog, passwordlog)
+  .then(function(user) {
+    if (user && user.user.emailVerified) {
+      // Successful sign in and email is verified
+
+     sessionStorage.setItem('emaillog', JSON.stringify(emaillog));
+    
+      window.location.replace("../index.html");
+
+    } else {
+      // Email is not verified
+      alert("Email is not verified, Please check your email account");
+      firebase.auth().signOut();
+    }
+  })
+  .catch(function(error) {
+    // Handle errors (e.g. invalid email or password)
+    alert(error.message);
+        });
+    });
+});
+
+
+</script>

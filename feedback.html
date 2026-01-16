@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+  </head>
+  
+  <body style="background-color: white;">
+      
+        <div style="background-color: #92D1C3;height:50px;z-index: 1; ">
+
+            <div style="float: left; margin-left: 28px; margin-top: 15px">
+              <a href="index.html"> 
+              <i class="fas fa-angle-left" style="color: white;"></i>
+            </a>
+            </div>
+            <div class="dropdown" style="float: right; margin-top: 28px; margin-right: 28px; visibility: hidden;">
+              <button
+                class="btn btn-primary btn-floating dropdown-toggle hidden-arrow"
+                type="button"
+                id="dropdownMenuButton2"
+                data-mdb-toggle="dropdown"
+                aria-expanded="false"
+                style="background-color: #92D1C3; box-shadow: none;"
+              >
+           
+              <i class="fas fa-ellipsis-v fa-lg"></i>
+            
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lg-start" aria-labelledby="dropdownMenuButton2">
+                <li><a class="dropdown-item" href="#"> <i class="fas fa-user-alt pe-2"></i>My Profile</a></li>
+                <li><a class="dropdown-item" href="#"> <i class="fas fa-cog pe-2"></i>Settings</a></li>
+                <li><a class="dropdown-item" id="logoutUser"> <i class="fas fa-door-open pe-2"></i>Logout</a></li>
+              </ul>
+            </div>
+
+            <div style="margin-left: 60px; margin-top: 0; margin-bottom: 0; font-family: Segoe UI, Arial, sans-serif;">
+                <p style="font-size: medium; text-align: center; color: white;margin-bottom: 0; padding-top: 15px;">Feedback</p>
+              </div>              
+            </div>  
+      <!-- Content -->
+        <div class="card" style="margin-top: 15px; background-color: white;  box-shadow: none; font-family: Segoe UI, Arial, sans-serif;">         
+           
+            <h2 style="float: left;margin-left: 20px;margin-top: 20px; font-weight: 400;">Rate Your Experience</h2>
+            <span style="margin-left: 20px;font-size: 16px; font-weight: 300;">Are you satisfied with the service?</span>
+
+             <div class="card-body" style="text-align: center;">
+                <form class="form">
+                
+                    <div class="row" style="justify-content: center; align-items: center;">
+                    
+                        <div class="col-md-6 col-12" >
+                            <div class="form-group">
+                            
+                                <div class="rate" style="text-align: center;display: flex; justify-content: center; margin-bottom: 10px;">
+                                    <input type="radio" id="star5" name="rate" value="5" />
+                                    <label for="star5" title="text">5 stars</label>
+                                    <input type="radio" id="star4" name="rate" value="4" />
+                                    <label for="star4" title="text">4 stars</label>
+                                    <input type="radio" id="star3" name="rate" value="3" />
+                                    <label for="star3" title="text">3 stars</label>
+                                    <input type="radio" id="star2" name="rate" value="2" />
+                                    <label for="star2" title="text">2 stars</label>
+                                    <input type="radio" id="star1" name="rate" value="1" />
+                                    <label for="star1" title="text">1 star</label>
+                                </div>      
+                            </div>
+                        </div>                
+                        <hr>
+                        <div class="col-md-6 col-12" >
+                            <div class="form-group">
+                                <div class="form-outline">
+                                   
+                    <textarea class="form-control" id="feedmsg" rows="4"></textarea>
+                                    <label class="form-label" for="petname">Tell us how can we improve...</label>
+                                  </div>
+                            </div>
+                        </div>
+                                                 
+                        <hr> 
+
+                    </div>
+                </form>
+                
+
+            </div>
+        </div>
+
+        <!-- Grid/Column -->
+      </div>
+
+      <div class="navbars">
+        <button type="button" id="btnfeed" class="btn btn-primary btn-lg" style="width: 290px; text-transform: none; background-color: #92D1C3; margin-top: 30px; margin-bottom: 30px;">Submit</button>
+       
+      </div>
+    
+        <!-- Footer -->
+<!-- Footer -->
+<style>
+.rate {
+    height: 46px;
+    padding: 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row-reverse;
+}
+
+.rate:not(:checked) > input {
+    position:absolute;
+    top:-9999px;
+}
+
+.rate:not(:checked) > label {
+    width:1em;
+    overflow:hidden;
+    white-space:nowrap;
+    cursor:pointer;
+    font-size:60px;
+    color:#ccc;
+}
+
+.rate:not(:checked) > label:before {
+    content: '★ ';
+}
+
+.rate > input:checked ~ label {
+    color: #ffc700;    
+}
+
+.rate:not(:checked) > label:hover,
+.rate:not(:checked) > label:hover ~ label {
+    color: #deb217;  
+}
+
+.rate > input:checked + label:hover,
+.rate > input:checked + label:hover ~ label,
+.rate > input:checked ~ label:hover,
+.rate > input:checked ~ label:hover ~ label,
+.rate > label:hover ~ input:checked ~ label {
+    color: #c59b08;
+}
+
+
+  .img-left {
+  float: left;
+  margin-right: 20px;
+}
+.scrollable-container {
+  height: 900px;
+  overflow: auto;
+}
+
+
+  .navbars {
+    display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #F1F5FF;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  
+}
+.navbars a {
+  margin-right: 17px;
+  display: inline-block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+  
+}
+
+.navbars a:hover {
+  background: #f1f1f1;
+  color: black;
+}
+
+.navbars a.active {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.containerwidth{
+
+    width: 60%;
+}
+.overlay {
+    position: relative;
+  }
+
+  .overlay::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 1;
+  }
+
+  #time-picker-container {
+  position: absolute;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 10px;
+  display: none;
+}
+
+#time-picker-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#time-picker-container li {
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+#time-picker-container li:hover {
+  background-color: #ccc;
+}
+
+</style>
+
+<script>
+
+    
+</script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-database.js"></script>
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <script type="text/javascript"></script>
+    
+<script>
+
+    var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+  const emails = JSON.parse(sessionStorage.getItem('emaillog'));
+   
+  var database = firebase.database();
+
+  var firstname,lastname,petownerid;
+  var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+  myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+    
+    petownerid = childSnapshot.val().ownerid;
+    firstname = childSnapshot.val().firstName;
+    lastname = childSnapshot.val().lastName;
+
+  });
+});
+
+
+  $('#btnfeed').on('click', function() {
+    var newfdRef = database.ref('Feedbacks').push();
+
+// Get the unique ID generated by push()
+   var fid = "F" + newfdRef.key;
+   var feedback = $('input[name=rate]:checked').val();
+   var msg = $("#feedmsg").val();
+   let today = new Date();
+  
+let day = today.getDate();
+let month = today.getMonth() + 1; // January is 0
+let year = today.getFullYear().toString().substr(-2);
+
+let hour = today.getHours() % 12 || 12;
+let minute = today.getMinutes();
+let ampm = today.getHours() >= 12 ? 'PM' : 'AM';
+
+// Add leading zeros to single digit day and minute values
+day = day.toString().padStart(2, '0');
+month = month.toString().padStart(2, '0');
+minute = minute.toString().padStart(2, '0');
+
+// Combine date and time strings
+let dateTime = `${month}/${day}/${year} ${hour}:${minute} ${ampm}`;
+
+var date = dateTime;
+alert(dateTime)
+
+   var newFd = {
+                    fid:fid,
+                    ownerid:petownerid,
+                    date:date,
+                    full_name: firstname + " " + lastname,
+                    feedback: feedback,
+                    msg: msg,
+                
+                 
+                };
+                database.ref('Feedbacks/' + fid).set(newFd); 
+
+                window.location.replace("successfd.html"); 
+
+}); 
+
+</script>
+
+<script>
+
+  
+async function isLoggedIn() {
+  const emailss = JSON.parse(sessionStorage.getItem('emaillog')); 
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emailss);
+
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("login/requirelogin.html");
+    
+    
+  }else{
+  }
+};
+</script>
+  </body>
+</html>

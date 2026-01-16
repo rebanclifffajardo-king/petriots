@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Petriots</title>
+    <!-- MDB icon -->
+    <link rel="icon" href="img/logo-1.png" type="image/x-icon" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts Roboto -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    />
+    <!-- MDB -->
+    <link rel="stylesheet" href="css/mdb.min.css" />
+
+  </head>
+  
+  <body style="background-color: #F1F5FF;">
+    <nav class="navbar navbar-expand-lg fixed-top " style="background-color: #92D1C3;">
+        <!-- Container wrapper -->
+        <div class="container" style="background-color: #92D1C3; ">
+          <!-- Navbar brand -->
+          <a class="navbar-brand mt-2 mt-lg-0 " href="pet.html">
+            <i class="fas fa-angle-left fa-xs" style="color: white;"></i>
+            <span class="navbar-brand mb-0 h1" style="margin-left: 145px;color: white; font-family: Segoe UI, Arial, sans-serif; font-weight: 500; font-size: 16px;">Add Pet</span>
+          </a>
+          </div>
+          <!-- Collapsible wrapper -->
+        </div>
+        <!-- Container wrapper -->
+      </nav>
+    <div class="container">  </div>  
+    <div style="background-color: #92D1C3;height:165px;z-index: 1; border-radius: 40px;"> 
+      <h1 style="color:#F9FAFE; margin-left: 31px; top: 20px; font-size:large; font-family: Segoe UI, Arial, sans-serif; padding-top: 115px; font-weight: 400;" >
+        Fill in your pets' information here.</h1>
+       
+    </div>
+      <div class="container-fluid " style="position: relative; background-color: #F1F5FF;"> 
+        
+        <div class="card" style="margin-top: 18px; background-color: #F1F5FF;">
+            <div class="card-body" style="font-family: Segoe UI, Arial, sans-serif;">  
+    <form class="form needs-validation" novalidate>
+      <div class="row">
+
+        <div class="col-md-6 col-12">
+            <div class="form-group">
+                <div class="form-outline">
+                    <input type="text" id="petname" class="form-control" required />
+                    <label class="form-label" for="petname">Enter pet name</label>
+                    <div class="invalid-feedback" style="margin-top: -17px;">Please provide a pet name.</div>
+                </div>
+            </div>
+        </div>
+      </div>
+      
+          <div class="col-md-6 col-12">
+              <div class="form-group">
+                  <label for="country-floating" style="margin-top: 13px;">
+                      Gender: 
+                  </label>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="gender" id="inlineRadio1" value="Male" required/>
+                      <label class="form-check-label" for="inlineRadio1">Male</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="gender" id="inlineRadio2" value="Female" required/>
+                      <label class="form-check-label" for="inlineRadio2">Female</label>
+                    </div>
+                    <div class="invalid-feedback">
+                      Please select gender.
+                    </div>
+              </div>
+          </div>
+
+          <div class="col-md-6 col-12" style="margin-top: 3px;">
+              <div class="form-group">
+                <label class="form-label" for="bdate" style="width: 100px;">Date of Birth</label>
+                <input placeholder="Select date" type="date" id="bdate" class="form-control" style="width: calc(100% - 110px);  background-color: #F1F5FF;" required>
+                <div class="invalid-feedback" style="margin-top: -17px; margin-left: 0px;">Please provide a Birthdate.</div>
+              </div>
+            </div>
+            
+          <div class="col-md-6 col-12" style="margin-top:25px;">
+              <div class="form-group">
+                  <div class="form-outline">
+                      <input type="text" class="form-control" id="petage" required />
+                      <label class="form-label" for="petage">Age(months/yrs)</label>
+                      <div class="invalid-feedback" style="margin-top: -17px;">Please provide the Age of Pet.</div>
+                    </div>
+              </div>
+          </div>
+
+          <div class="col-md-6 col-12" style="margin-top: 30px;">
+              <div class="form-outline">
+                  <input type="text" id="petweight" class="form-control" required/>
+                  <label class="form-label" for="petweight">Weight(kg)</label>
+                  <div class="invalid-feedback" style="margin-top: -17px;">Please provide the Weight of Pet.</div>
+                </div>
+          </div>
+
+          <div class="col-md-6 col-12">
+              <div class="form-group">
+                  <label for="country-floating" style="margin-top: 15px;">
+                      Spayed/Neutured: 
+                  </label>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="petstatus" id="inlineRadio1" value="Yes" required />
+                      <label class="form-check-label" for="inlineRadio1">Yes</label>
+                    </div>
+                    
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="petstatus" id="inlineRadio2" value="No" required/>
+                      <label class="form-check-label" for="inlineRadio2">No</label>
+                    </div>
+                    <div class="invalid-feedback" style="margin-bottom: -20px;">
+                      Please select if it is Spayed/Neutured.
+                    </div>  
+              </div>
+          </div>
+
+          <div class="col-md-6 col-12" style="margin-top: 10px;">
+              <div class="form-group">
+                <select class="form-select" style="background-color: #F1F5FF;" id="pettype" required>
+                  <option selected disabled value="">Select Type of Pet</option>
+                  <option value="Cat">Cat</option>
+                  <option value="Dog">Dog</option>
+                </select>
+                <div class="invalid-feedback" style="margin-bottom: 0px;">
+                  Please select a pet type.
+                </div><br>
+              </div>
+          </div>
+
+          <div class="col-md-6 col-12" style="margin-top: -2px; ">
+              <div class="form-group">
+                  <select class="form-select" style="background-color: #F1F5FF;"  id="petbreed" required>
+                      <option selected disabled value="">Choose a Pet Breed</option>
+                      <optgroup label="Cat">
+                          <option value="Persian cat">Persian cat</option>
+                          <option value="Siamese cat">Siamese cat</option>
+                          <option value="British Shorthair">British Shorthair</option>
+                          <option value="American Shorthair">American Shorthair</option>
+                          <option value="Himalayan cat">Himalayan cat</option>
+                          <option value="Russian Blue">Russian Blue</option>
+                          <option value="American Curl">American Curl</option>
+                          <option value="Exotic Shorthair">Exotic Shorthair</option>
+                          <option value="Other-Cat">Other</option>
+                      </optgroup>
+                      <optgroup label="Dog">
+                          <option value="Aspin">Aspin</option>
+                          <option value="Shih-Tzu">Shih-Tzu</option>
+                          <option value="Pug">Pug</option>
+                          <option value="Pomeranian">Pomeranian</option>
+                          <option value="Siberian Husky">Siberian Husky</option>
+                          <option value="Beagle">Beagle</option>
+                          <option value="Labrador Retriever">Labrador Retriever</option>
+                          <option value="Chihuahua">Chihuahua</option>
+                          <option value="Chow Chow">Chow Chow</option>
+                          <option value="German Shepherd">German Shepherd</option>
+                          <option value="Poodle">Poodle</option>
+                          <option value="Other-Dog">Other</option>
+                      </optgroup>
+                  </select>
+                  <div class="invalid-feedback" style="margin-bottom: 0px;">
+                    Please select a pet breed.
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-6 col-12" style="margin-top: 30px;">
+            <div class="form-group">
+              <label for="photo">Select a photo of your pet:</label>
+              <input type="file" id="petphoto" name="photo" accept=".jpg, .jpeg, .png" required>
+              <div class="invalid-feedback" style="margin-top: 0px;">Please provide a photo.</div>
+            </div>
+        </div>
+          <div class="col-md-6 col-12"  style="text-align: center; margin-top: 30px;">
+              <button type="button" class="btn btn-primary" style="background-color: #92D1C3; width: 290px;text-transform: none;font-size: 14px;font-weight: 400;" id="btnsavepet">Register</button>
+          </div>
+      </div>
+        </form>
+
+    </div>
+</div>
+        </div>        
+      </div>
+      <!-- Nav -->
+      <!-- Content -->
+ 
+<style>
+  
+    .scrollable-container {
+      height: 730px;
+      overflow: auto;
+    }
+    .sizebtn{
+        background-color: #92D1C3;
+        height: 80px;
+        width: 80px;
+        }
+      .navbars {
+        display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #92D1C3;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      
+    }
+    .navbars a {
+      margin-right: 17px;
+      display: inline-block;
+      color: #f2f2f2;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-size: 17px;
+      
+    }
+    
+    .navbars a:hover {
+      background: #f1f1f1;
+      color: black;
+    }
+    
+    .navbars a.active {
+      background-color: #04AA6D;
+      color: white;
+    
+      
+    }
+    
+    .overlay {
+        position: relative;
+      }
+    
+      .overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        z-index: 1;
+      }
+    
+      .datepicker {
+      display: inline-block;
+      font-size: 16px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    </style>     
+    <!-- End your project here-->
+
+    <!-- MDB -->
+    <script type="text/javascript" src="js/mdb.min.js"></script>
+    <!-- Custom scripts -->
+    <script type="text/javascript"></script>
+   
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.3/firebase-storage.js"></script>
+        <!-- MDB -->
+
+    
+<script>
+    $(document).ready(function(){
+
+        var firebaseConfig = {
+        apiKey: "AIzaSyCwyVGv24xBXgcupXb6nZAEcuEadNUMsdQ",
+        authDomain: "petriots-9ae02.firebaseapp.com",
+        databaseURL: "https://petriots-9ae02-default-rtdb.firebaseio.com",
+        projectId: "petriots-9ae02",
+        storageBucket: "petriots-9ae02.appspot.com",
+        messagingSenderId: "728168171570",
+        appId: "1:728168171570:web:97301a09052ce3b8fe542b",
+        measurementId: "G-GVBQPKNDJ1"
+    };
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    var storage = firebase.storage();
+    var database = firebase.database();
+const emails = JSON.parse(sessionStorage.getItem('emaillog')); 
+async function isLoggedIn() {
+  var myRefes = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+
+  const snapshot = await myRefes.once('value');
+  
+  if (snapshot.exists()) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+
+
+window.onload = async function() {
+  if (!await isLoggedIn()) {
+ 
+    window.location.replace("login/requirelogin.html");
+     
+  }else{
+  
+  
+  }
+};
+
+var myRef = database.ref('PetOwners').orderByChild('email').equalTo(emails);
+var petownerid,firstname,lastname,fullname;
+
+
+  myRef.once('value').then(function(snapshot) {
+  snapshot.forEach(function(childSnapshot) {
+ 
+    petownerid = childSnapshot.val().ownerid;
+    firstname = childSnapshot.val().firstName;
+    lastname = childSnapshot.val().lastName;
+
+    fullname = firstname + " " + lastname;
+  });
+});
+
+var idpetowner;
+
+firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+    // User is signed in.
+    idpetowner = user.uid;
+    console.log("Petownerid is authenticated: " + idpetowner);
+    console.log(idpetowner)
+  } else {
+    // No user is signed in.
+   console.log("No user is signed in.");
+  }
+
+$('#btnsavepet').on('click', function() {
+  var forms = document.querySelectorAll('.needs-validation')
+
+ // Get the pet information from the form
+var petname = $("#petname").val();
+var petbday = $('#bdate').val();
+var age = $("#petage").val();
+var breed = $("#petbreed").val();
+var pettype = $("#pettype").val();
+var weight = $("#petweight").val();
+var gender = $('input[name=gender]:checked').val();
+var status = $('input[name=petstatus]:checked').val();
+var isActive = "Yes";
+var photoFile = document.getElementById("petphoto").files[0];
+
+// Get a reference to the Realtime Database
+var database = firebase.database();
+Array.prototype.slice.call(forms).forEach(function (form) {
+    if (!form.checkValidity()) {
+      event.preventDefault()
+      event.stopPropagation()
+    } else {
+      // Generate a new unique key for the pet registration
+      var newPetRef = database.ref('Pets').push();
+      // Get the unique ID generated by push()
+      var petid = "P" + newPetRef.key;
+
+      // Upload the pet photo file to Firebase Storage
+      var storageRef = firebase.storage().ref();
+      var photoRef = storageRef.child("pet-photos/" + idpetowner + "/" + photoFile.name);
+      photoRef.put(photoFile).then(function(snapshot) {
+        // Get the download URL for the photo and store it in the Realtime Database along with the pet information
+        photoRef.getDownloadURL().then(function(photoUrl) {
+          var newPet = {
+            ownername: fullname,
+            ownerid: petownerid,
+            petid: petid,
+            weight: weight,
+            pname: petname,
+            bday: petbday,
+            age: age,
+            breed: breed,
+            type: pettype,
+            gender: gender,
+            status: status,
+            isactive: isActive,
+            photoUrl: photoUrl
+          };  
+          database.ref('Pets/' + petid).set(newPet);   
+          // Show a success message and reset the form
+          $("#petname").val("");
+          $('#bdate').val("");
+          $("#petage").val("");
+          $("#petbreed").val("");
+          $("#pettype").val("");
+          $("#petweight").val("");
+          $("#petphoto").val("");
+          $('input[name=gender]').prop('checked', false);
+          $('input[name=petstatus]').prop('checked', false);
+     
+          window.location.replace("successpet.html");
+        });
+      });
+    }
+    form.classList.add('was-validated')
+  });
+
+      });
+  });
+});
+    </script>
+ 
+    
+    
+  </body>
+</html>
